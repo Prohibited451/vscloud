@@ -1,13 +1,1578 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>claude-code</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vishal Singh — D365 CE Consultant | Delivery Board</title>
+<meta name="description" content="Vishal Singh, Microsoft Dynamics 365 CE Consultant — portfolio presented as an interactive delivery board." />
+<script>
+(function(){
+  try{
+    if(localStorage.getItem('vs-theme') === 'light'){
+      document.documentElement.setAttribute('data-theme','light');
+    }
+  }catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1d2125;
+    --sidebar-bg:#161a1d;
+    --topbar-bg:#161a1d;
+    --col-bg:#22272b;
+    --border:#2c333a;
+    --border-soft:#333a40;
+    --text-hi:#eef2f6;
+    --text-mid:#b6c2cf;
+    --text-low:#8c9bab;
+    --hover-bg:#2c333a;
+    --active-bg:#282e33;
+    --stat-bg:#1b2024;
+    --scrollbar-thumb:#3a4046;
+    --scrollbar-thumb-hover:#4b5259;
+    --count-badge-bg:#1b2024;
+    --track-bg:#2c333a;
+    --sales:#579dff;
+    --service:#9f8fef;
+    --insights:#e2b203;
+    --power:#00c7e6;
+    --green:#4bce97;
+    --green-dark:#1f845c;
+    --blue:#0c66e4;
+    --purple:#6554c0;
+    --card-bg:#ffffff;
+    --card-text:#172b4d;
+    --card-text-soft:#44546f;
+    --card-border:#dcdfe4;
+    --radius:8px;
+    --font-head:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+  }
+
+  :root[data-theme="light"]{
+    --bg:#f4f5f7;
+    --sidebar-bg:#ffffff;
+    --topbar-bg:#ffffff;
+    --col-bg:#f1f2f4;
+    --border:#dcdfe4;
+    --border-soft:#c1c7d0;
+    --text-hi:#172b4d;
+    --text-mid:#44546f;
+    --text-low:#6b778c;
+    --hover-bg:#f1f2f4;
+    --active-bg:#e9ebee;
+    --stat-bg:#ffffff;
+    --scrollbar-thumb:#c1c7d0;
+    --scrollbar-thumb-hover:#a5adba;
+    --count-badge-bg:#e9ebee;
+    --track-bg:#dfe1e6;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text-hi);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    transition:background .2s ease,color .2s ease;
+  }
+  h1,h2,h3,.font-head{font-family:var(--font-head);}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+
+  .app{display:flex;flex-direction:column;height:100vh;}
+
+  /* ---------- Topbar ---------- */
+  .topbar{
+    height:52px;flex:0 0 52px;
+    background:var(--topbar-bg);
+    border-bottom:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 16px;gap:16px;
+    position:relative;z-index:20;
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .topbar-left{display:flex;align-items:center;gap:16px;min-width:0;flex:1;}
+  .mobile-menu-btn{
+    display:none;background:none;border:none;color:var(--text-mid);font-size:20px;
+    width:32px;height:32px;border-radius:6px;align-items:center;justify-content:center;
+  }
+  .mobile-menu-btn:hover{background:var(--hover-bg);}
+  .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;}
+  .brand-mark{
+    width:32px;height:32px;border-radius:7px;
+    background:linear-gradient(135deg,var(--sales),var(--power));
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-head);font-weight:700;font-size:13px;color:#0b1220;
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.2;}
+  .brand-name{font-family:var(--font-head);font-weight:600;font-size:14px;color:var(--text-hi);}
+  .brand-sub{font-size:11px;color:var(--text-low);}
+  .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-low);padding-left:16px;border-left:1px solid var(--border);flex:0 0 auto;white-space:nowrap;}
+  .breadcrumb-current{color:var(--text-hi);font-weight:500;}
+
+  .palette-trigger{
+    display:flex;align-items:center;gap:8px;
+    background:var(--col-bg);border:1px solid var(--border);color:var(--text-mid);
+    font-size:12.5px;padding:7px 12px;border-radius:6px;flex:0 0 auto;white-space:nowrap;
+    transition:border-color .15s ease,color .15s ease;
+  }
+  .palette-trigger:hover{border-color:var(--sales);color:var(--text-hi);}
+  .kbd{font-size:10px;font-weight:700;color:var(--text-low);border:1px solid var(--border-soft);padding:1px 5px;border-radius:4px;background:var(--hover-bg);}
+
+  .recent-trail{display:flex;align-items:center;gap:6px;padding-left:16px;border-left:1px solid var(--border);min-width:0;overflow:hidden;flex:1;}
+  .recent-label{font-size:11px;color:var(--text-low);flex:0 0 auto;white-space:nowrap;}
+  .recent-chip{
+    background:none;border:1px solid var(--border-soft);color:var(--text-mid);
+    font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap;flex:0 0 auto;
+    transition:border-color .15s ease,color .15s ease;
+  }
+  .recent-chip:hover{border-color:var(--sales);color:var(--sales);}
+
+  .topbar-right{display:flex;align-items:center;gap:12px;flex:0 0 auto;}
+  .opportunity-pill{
+    display:flex;align-items:center;gap:7px;
+    background:rgba(75,206,151,0.12);
+    border:1px solid rgba(75,206,151,0.4);
+    color:var(--green);
+    font-size:12px;font-weight:600;
+    padding:5px 12px 5px 10px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .pulse-dot{
+    width:7px;height:7px;border-radius:50%;background:var(--green);
+    position:relative;flex:0 0 auto;
+  }
+  .pulse-dot::after{
+    content:'';position:absolute;inset:0;border-radius:50%;background:var(--green);
+    animation:pulse 1.8s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{transform:scale(1);opacity:.7;}
+    100%{transform:scale(2.8);opacity:0;}
+  }
+  .topbar-icon-btn,.theme-toggle{
+    width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+    color:var(--text-mid);font-size:14px;background:none;border:none;
+  }
+  .topbar-icon-btn:hover,.theme-toggle:hover{background:var(--hover-bg);color:var(--text-hi);}
+  .topbar-avatar{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--sales);color:#06121f;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;font-family:var(--font-head);
+  }
+
+  /* ---------- Shell ---------- */
+  .body-shell{flex:1;display:flex;min-height:0;position:relative;}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    width:272px;flex:0 0 272px;
+    background:var(--sidebar-bg);
+    border-right:1px solid var(--border);
+    overflow-y:auto;
+    padding:16px 14px 24px;
+    display:flex;flex-direction:column;gap:22px;
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .sidebar::-webkit-scrollbar{width:6px;}
+  .sidebar::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:3px;}
+
+  .project-card{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+  .project-avatar{
+    width:42px;height:42px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--sales),var(--insights));
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-head);font-weight:700;font-size:15px;color:#0b1220;
+  }
+  .project-name{font-family:var(--font-head);font-weight:600;font-size:14.5px;color:var(--text-hi);}
+  .project-role{font-size:12px;color:var(--text-mid);margin-top:1px;}
+  .project-exp{font-size:11px;color:var(--sales);margin-top:3px;font-weight:600;}
+
+  .sidebar-nav{display:flex;flex-direction:column;gap:2px;}
+  .nav-item{
+    display:flex;align-items:center;gap:9px;
+    padding:8px 10px;border-radius:6px;
+    font-size:13px;color:var(--text-mid);font-weight:500;
+  }
+  .nav-item.active{background:rgba(87,157,255,0.14);color:var(--sales);}
+  .nav-item.disabled{opacity:.4;cursor:default;pointer-events:none;}
+  .nav-icon{width:14px;text-align:center;}
+
+  .sidebar-heading{
+    font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--text-low);margin-bottom:10px;
+  }
+  .module-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;}
+  .module-link{
+    width:100%;display:flex;align-items:center;gap:9px;
+    background:none;border:none;color:var(--text-mid);
+    font-size:13px;padding:7px 10px;border-radius:6px;text-align:left;
+    transition:background .15s ease,color .15s ease;
+  }
+  .module-link:hover{background:var(--hover-bg);color:var(--text-hi);}
+  .module-link.active{background:var(--active-bg);color:var(--text-hi);font-weight:600;}
+  .mod-count{margin-left:auto;font-size:11px;color:var(--text-low);font-variant-numeric:tabular-nums;}
+  .mod-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;display:inline-block;}
+  .mod-dot.all{background:linear-gradient(135deg,var(--sales),var(--power));}
+  .mod-dot.sales{background:var(--sales);}
+  .mod-dot.service{background:var(--service);}
+  .mod-dot.insights{background:var(--insights);}
+  .mod-dot.power{background:var(--power);}
+
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .stat{background:var(--stat-bg);border:1px solid var(--border);border-radius:7px;padding:9px 10px;}
+  .stat-value{display:block;font-family:var(--font-head);font-size:19px;font-weight:700;color:var(--text-hi);}
+  .stat-label{display:block;font-size:10.5px;color:var(--text-low);margin-top:2px;line-height:1.3;}
+
+  .cert-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .cert-item{display:flex;gap:9px;align-items:flex-start;}
+  .cert-icon{
+    width:26px;height:26px;border-radius:6px;flex:0 0 auto;
+    background:rgba(226,178,3,0.14);color:var(--insights);
+    display:flex;align-items:center;justify-content:center;font-size:13px;
+  }
+  .cert-title{font-size:12px;font-weight:600;color:var(--text-hi);line-height:1.3;}
+  .cert-meta{font-size:10.5px;color:var(--text-low);margin-top:2px;}
+
+  .career-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;}
+  .career-item{display:flex;gap:9px;align-items:flex-start;}
+  .career-dot{width:7px;height:7px;border-radius:50%;background:var(--sales);flex:0 0 auto;margin-top:5px;}
+  .career-role{font-size:12px;font-weight:600;color:var(--text-hi);line-height:1.3;}
+  .career-meta{font-size:10.5px;color:var(--text-low);margin-top:2px;}
+
+  .sidebar-footer{
+    margin-top:auto;padding-top:14px;border-top:1px solid var(--border);
+    display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--text-low);
+  }
+  .sidebar-footer a{color:var(--sales);font-weight:500;}
+
+  .sidebar-backdrop{display:none;}
+
+  /* ---------- Board main ---------- */
+  .board-main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;}
+
+  .board-toolbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 16px;border-bottom:1px solid var(--border);flex:0 0 auto;
+  }
+  .swimlanes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+  .swimlanes::-webkit-scrollbar{display:none;}
+  .lane-tab{
+    display:flex;align-items:center;gap:7px;white-space:nowrap;
+    background:none;border:1px solid transparent;color:var(--text-mid);
+    font-size:12.5px;font-weight:500;padding:7px 13px;border-radius:999px;
+    transition:all .15s ease;
+  }
+  .lane-tab:hover{background:var(--hover-bg);color:var(--text-hi);}
+  .lane-tab.active{background:var(--active-bg);border-color:var(--border-soft);color:var(--text-hi);font-weight:600;}
+
+  .reset-btn{
+    flex:0 0 auto;background:none;border:1px solid var(--border-soft);color:var(--text-mid);
+    font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:6px;
+    display:flex;align-items:center;gap:6px;white-space:nowrap;
+    transition:all .15s ease;
+  }
+  .reset-btn:hover{border-color:var(--sales);color:var(--sales);}
+
+  .board{
+    flex:1;min-height:0;display:flex;gap:14px;
+    padding:16px;overflow-x:auto;
+  }
+  .column{
+    background:var(--col-bg);border-radius:var(--radius);
+    flex:1 1 290px;min-width:270px;max-width:420px;
+    display:flex;flex-direction:column;min-height:0;
+    border:1px solid var(--border);
+    transition:box-shadow .15s ease,background .2s ease,border-color .2s ease;
+  }
+  .column-header{
+    display:flex;align-items:center;gap:8px;
+    padding:13px 14px 11px;flex:0 0 auto;
+  }
+  .col-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+  .col-name{
+    font-family:var(--font-head);font-weight:600;font-size:12.5px;
+    letter-spacing:.03em;text-transform:uppercase;color:var(--text-mid);
+  }
+  .col-count{
+    margin-left:auto;background:var(--count-badge-bg);color:var(--text-low);
+    font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;
+    font-variant-numeric:tabular-nums;
+  }
+  .column-body{
+    flex:1;min-height:60px;overflow-y:auto;
+    padding:2px 10px 12px;display:flex;flex-direction:column;gap:8px;
+    transition:background .15s ease;
+    border-radius:0 0 var(--radius) var(--radius);
+  }
+  .column-body::-webkit-scrollbar{width:7px;}
+  .column-body::-webkit-scrollbar-track{background:transparent;}
+  .column-body::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:4px;}
+  .column-body::-webkit-scrollbar-thumb:hover{background:var(--scrollbar-thumb-hover);}
+  .column-body{scrollbar-width:thin;scrollbar-color:var(--scrollbar-thumb) transparent;}
+  .column-body.drag-over{
+    background:rgba(87,157,255,0.08);
+    box-shadow:inset 0 0 0 2px var(--sales);
+  }
+
+  .empty-state{
+    text-align:center;color:var(--text-low);
+    padding:22px 10px;border:1px dashed var(--border-soft);border-radius:6px;margin:4px 0;
+  }
+  .empty-icon{font-size:20px;margin-bottom:6px;opacity:.7;}
+  .empty-text{font-size:11.5px;}
+
+  /* ---------- Card ---------- */
+  .card{
+    background:var(--card-bg);border-radius:6px;
+    padding:11px 12px 10px;
+    box-shadow:0 1px 2px rgba(9,30,66,0.25);
+    cursor:grab;
+    transition:transform .12s ease,box-shadow .12s ease;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .card:hover{box-shadow:0 4px 10px rgba(9,30,66,0.35);transform:translateY(-1px);}
+  .card.dragging{opacity:.35;cursor:grabbing;}
+  .card.just-dropped{animation:cardPulse .7s ease;}
+  @keyframes cardPulse{
+    0%{box-shadow:0 0 0 0 rgba(75,206,151,.65);}
+    55%{box-shadow:0 0 0 9px rgba(75,206,151,0);}
+    100%{box-shadow:0 1px 2px rgba(9,30,66,.25);}
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .ticket-key{font-size:11px;color:var(--card-text-soft);font-weight:600;letter-spacing:.02em;}
+  .card-title{
+    margin:0;font-family:var(--font-body);font-weight:600;font-size:13.5px;
+    color:var(--card-text);line-height:1.35;
+  }
+  .card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .card-footer-left{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:10px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;
+    padding:3px 7px;border-radius:4px;white-space:nowrap;
+  }
+  .badge-icon{font-size:11px;line-height:1;}
+  .type-story{background:#e3fcef;color:#164b35;}
+  .type-epic{background:#eae6ff;color:#403294;}
+  .type-cert{background:#fff7d6;color:#7f5f01;}
+  .type-ai{background:#e6fcff;color:#206a83;}
+
+  .badge-status{color:#fff;border-radius:999px;}
+  .status-done{background:var(--green-dark);}
+  .status-in-progress{background:var(--blue);}
+  .status-active{background:var(--purple);}
+
+  .sp-pill{
+    background:#f1f2f4;color:var(--card-text-soft);
+    font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;
+  }
+  .avatar{
+    width:24px;height:24px;border-radius:50%;flex:0 0 auto;
+    background:var(--sales);color:#06121f;
+    display:flex;align-items:center;justify-content:center;
+    font-size:9.5px;font-weight:700;font-family:var(--font-head);
+  }
+  .see-details{
+    align-self:flex-start;background:none;border:none;padding:0;
+    color:var(--blue);font-size:12px;font-weight:600;
+    transition:color .12s ease;
+  }
+  .see-details:hover{color:#0055cc;text-decoration:underline;}
+
+  /* ---------- Sprint bar ---------- */
+  .sprint-bar{
+    flex:0 0 auto;display:flex;align-items:center;gap:16px;
+    padding:11px 20px;background:var(--sidebar-bg);border-top:1px solid var(--border);
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .sprint-info{display:flex;flex-direction:column;flex:0 0 auto;min-width:150px;}
+  .sprint-name{font-family:var(--font-head);font-size:12px;font-weight:600;color:var(--text-hi);}
+  .sprint-detail{font-size:11px;color:var(--text-low);margin-top:1px;}
+  .sprint-track{
+    flex:1;height:8px;background:var(--track-bg);border-radius:999px;overflow:hidden;
+  }
+  .sprint-fill{
+    height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--green-dark),var(--green));
+    transition:width 1.1s cubic-bezier(.22,.9,.3,1);
+  }
+  .sprint-pct{font-size:12px;font-weight:700;color:var(--green);flex:0 0 auto;font-variant-numeric:tabular-nums;}
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:1000;
+    background:rgba(9,12,15,0.72);
+    display:flex;align-items:stretch;justify-content:stretch;
+    opacity:0;pointer-events:none;
+    transition:opacity .18s ease;
+  }
+  .modal-overlay.open{opacity:1;pointer-events:auto;}
+  .modal{
+    background:var(--card-bg);color:var(--card-text);
+    width:100%;height:100%;display:flex;flex-direction:column;
+    transform:translateY(14px);transition:transform .22s ease;
+    overflow:hidden;
+  }
+  .modal-overlay.open .modal{transform:translateY(0);}
+  .modal-topbar{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;border-bottom:1px solid var(--card-border);
+  }
+  .modal-topbar-left{display:flex;align-items:center;gap:14px;}
+  .modal-key{font-family:var(--font-head);font-weight:700;font-size:14px;color:var(--card-text-soft);}
+  .modal-nav{display:flex;gap:6px;}
+  .modal-nav-btn{
+    width:30px;height:30px;border-radius:6px;border:1px solid var(--card-border);background:#fff;
+    color:var(--card-text-soft);font-size:16px;display:flex;align-items:center;justify-content:center;
+    transition:background .12s ease,color .12s ease;
+  }
+  .modal-nav-btn:hover{background:#f1f2f4;color:var(--card-text);}
+  .modal-close{
+    width:34px;height:34px;border-radius:6px;border:none;background:#f1f2f4;
+    color:var(--card-text-soft);font-size:16px;display:flex;align-items:center;justify-content:center;
+    transition:background .12s ease;
+  }
+  .modal-close:hover{background:#dcdfe4;color:var(--card-text);}
+
+  .modal-body{
+    flex:1;min-height:0;overflow-y:auto;
+    display:flex;gap:0;
+  }
+  .modal-main{
+    flex:1;min-width:0;padding:32px 40px 60px;
+    max-width:820px;margin:0 auto;width:100%;
+  }
+  .modal-badges{display:flex;gap:8px;margin-bottom:14px;}
+  .modal-title{
+    font-size:26px;font-weight:700;color:var(--card-text);margin:0 0 28px;line-height:1.3;
+  }
+  .modal-section{margin-bottom:28px;}
+  .modal-section h2{
+    font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--card-text-soft);margin:0 0 10px;
+  }
+  .modal-section p{
+    font-size:14.5px;line-height:1.7;color:var(--card-text);margin:0 0 12px;
+  }
+  .modal-section p:last-child{margin-bottom:0;}
+  .outcome-section{
+    background:#e3fcef;border:1px solid #baf3db;border-radius:8px;padding:18px 20px;
+  }
+  .outcome-section h2{color:#164b35;}
+  .outcome-section p{color:#164b35;margin:0;font-weight:500;}
+  .tag-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .tech-tag{
+    background:#f1f2f4;color:var(--card-text-soft);font-size:12px;font-weight:600;
+    padding:5px 11px;border-radius:6px;
+  }
+
+  .modal-sidebar{
+    flex:0 0 300px;background:#f7f8f9;border-left:1px solid var(--card-border);
+    padding:28px 24px;display:flex;flex-direction:column;gap:18px;
+  }
+  .meta-field{display:flex;flex-direction:column;gap:5px;}
+  .meta-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--card-text-soft);}
+  .meta-value{font-size:13.5px;font-weight:600;color:var(--card-text);display:flex;align-items:center;gap:7px;}
+  .mini-avatar{
+    width:20px;height:20px;border-radius:50%;background:var(--sales);color:#06121f;
+    display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:700;font-family:var(--font-head);
+  }
+  .discuss-btn{
+    margin-top:8px;display:flex;align-items:center;justify-content:center;
+    background:var(--blue);color:#fff;font-weight:700;font-size:13.5px;
+    padding:11px 16px;border-radius:6px;text-align:center;
+    transition:background .12s ease;
+  }
+  .discuss-btn:hover{background:#0055cc;}
+  .modal-sidebar-actions{display:flex;flex-direction:column;gap:8px;margin-top:2px;}
+  .secondary-btn{
+    background:#f1f2f4;color:var(--card-text-soft);font-weight:700;font-size:12.5px;
+    padding:9px 14px;border-radius:6px;border:none;width:100%;text-align:center;
+    transition:background .12s ease,color .12s ease;
+  }
+  .secondary-btn:hover{background:#dcdfe4;color:var(--card-text);}
+
+  /* ---------- Command palette ---------- */
+  .palette-overlay{
+    position:fixed;inset:0;z-index:1200;
+    background:rgba(9,12,15,0.55);
+    display:flex;align-items:flex-start;justify-content:center;
+    padding-top:12vh;
+    opacity:0;pointer-events:none;
+    transition:opacity .15s ease;
+  }
+  .palette-overlay.open{opacity:1;pointer-events:auto;}
+  .palette{
+    width:560px;max-width:92vw;max-height:70vh;
+    background:#fff;border-radius:10px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,0.45);
+    display:flex;flex-direction:column;
+    transform:translateY(-8px);transition:transform .15s ease;
+  }
+  .palette-overlay.open .palette{transform:translateY(0);}
+  .palette-input-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--card-border);flex:0 0 auto;}
+  .palette-icon{color:var(--card-text-soft);font-size:15px;}
+  .palette-input{flex:1;border:none;outline:none;font-size:15px;font-family:var(--font-body);color:var(--card-text);}
+  .palette-hint{font-size:11px;color:var(--card-text-soft);border:1px solid var(--card-border);padding:2px 6px;border-radius:4px;flex:0 0 auto;}
+  .palette-results{overflow-y:auto;flex:1;}
+  .palette-item{display:flex;align-items:center;gap:10px;padding:10px 16px;}
+  .palette-item:hover,.palette-item.active{background:#f1f2f4;cursor:pointer;}
+  .palette-item-module{width:8px;height:8px;border-radius:50%;flex:0 0 auto;}
+  .palette-item-key{font-size:11px;font-weight:700;color:var(--card-text-soft);width:54px;flex:0 0 auto;}
+  .palette-item-title{font-size:13.5px;color:var(--card-text);font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .palette-empty{padding:26px 16px;text-align:center;color:var(--card-text-soft);font-size:13px;}
+
+  /* ---------- Toasts ---------- */
+  .toast-stack{
+    position:fixed;top:64px;right:16px;z-index:1300;
+    display:flex;flex-direction:column;gap:8px;pointer-events:none;
+  }
+  .toast{
+    background:#172b4d;color:#fff;font-size:12.5px;font-weight:600;
+    padding:10px 16px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.35);
+    opacity:0;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease;
+    max-width:280px;
+  }
+  .toast.show{opacity:1;transform:translateY(0);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1100px){
+    .recent-trail{display:none !important;}
+  }
+  @media (max-width:900px){
+    .breadcrumb{display:none;}
+  }
+  @media (max-width:640px){
+    .palette-trigger-label,.palette-trigger .kbd{display:none;}
+  }
+  @media (max-width:480px){
+    .palette-trigger{display:none;}
+  }
+
+  @media (max-width:768px){
+    .mobile-menu-btn{display:flex;}
+    .sidebar{
+      position:fixed;top:52px;left:0;bottom:0;z-index:400;
+      width:78vw;max-width:300px;flex-basis:auto;
+      transform:translateX(-100%);
+      box-shadow:2px 0 18px rgba(0,0,0,0.4);
+    }
+    .sidebar.open{transform:translateX(0);}
+    .sidebar-backdrop{
+      display:none;position:fixed;inset:52px 0 0 0;background:rgba(0,0,0,0.5);z-index:390;
+    }
+    .sidebar-backdrop.open{display:block;}
+
+    .board{flex-direction:column;overflow-x:hidden;padding:12px;}
+    .column{max-width:100%;min-width:0;max-height:none;}
+    .column-body{max-height:none;overflow-y:visible;}
+
+    .board-toolbar{flex-wrap:wrap;}
+    .sprint-bar{flex-wrap:wrap;padding:10px 14px;}
+    .sprint-info{min-width:0;}
+
+    .modal-main{padding:24px 18px 40px;}
+    .modal-body{flex-direction:column;}
+    .modal-sidebar{flex:0 0 auto;border-left:none;border-top:1px solid var(--card-border);}
+    .modal-title{font-size:21px;}
+
+    .toast-stack{left:12px;right:12px;top:58px;}
+    .toast{max-width:none;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle sidebar">☰</button>
+      <div class="brand">
+        <div class="brand-mark">VS</div>
+        <div class="brand-text">
+          <span class="brand-name">Vishal Singh</span>
+          <span class="brand-sub">D365 CE Consultant</span>
+        </div>
+      </div>
+      <div class="breadcrumb">
+        <span>Projects</span>
+        <span>/</span>
+        <span class="breadcrumb-current">Delivery Board</span>
+      </div>
+      <button class="palette-trigger" id="paletteTrigger" aria-label="Search tickets">
+        <span class="palette-trigger-icon">⌕</span>
+        <span class="palette-trigger-label">Jump to ticket</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <div class="recent-trail" id="recentTrail"></div>
+    </div>
+    <div class="topbar-right">
+      <div class="opportunity-pill"><span class="pulse-dot"></span>Open to opportunities</div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <a class="topbar-icon-btn" href="mailto:vishal451@live.com" title="Email Vishal" aria-label="Email Vishal">✉</a>
+      <div class="topbar-avatar" title="Vishal Singh">VS</div>
+    </div>
+  </header>
+
+  <div class="body-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="project-card">
+        <div class="project-avatar">VS</div>
+        <div>
+          <div class="project-name">Vishal Singh</div>
+          <div class="project-role">D365 CE Consultant</div>
+          <div class="project-exp">9+ years experience</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" href="#"><span class="nav-icon">▦</span>Board</a>
+        <a class="nav-item disabled" href="#"><span class="nav-icon">≡</span>Summary</a>
+        <a class="nav-item disabled" href="#"><span class="nav-icon">◷</span>Timeline</a>
+      </nav>
+
+      <div>
+        <div class="sidebar-heading">Modules</div>
+        <ul class="module-list" id="moduleList">
+          <li><button class="module-link active" data-filter="all"><span class="mod-dot all"></span>All work items<span class="mod-count" id="count-all">0</span></button></li>
+          <li><button class="module-link" data-filter="sales"><span class="mod-dot sales"></span>D365 Sales<span class="mod-count" id="count-sales">0</span></button></li>
+          <li><button class="module-link" data-filter="service"><span class="mod-dot service"></span>Customer Service<span class="mod-count" id="count-service">0</span></button></li>
+          <li><button class="module-link" data-filter="insights"><span class="mod-dot insights"></span>Customer Insights<span class="mod-count" id="count-insights">0</span></button></li>
+          <li><button class="module-link" data-filter="power"><span class="mod-dot power"></span>Power Platform<span class="mod-count" id="count-power">0</span></button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="sidebar-heading">Snapshot</div>
+        <div class="stats-grid">
+          <div class="stat"><span class="stat-value" data-target="9" data-suffix="+">0</span><span class="stat-label">Years experience</span></div>
+          <div class="stat"><span class="stat-value" data-target="13" data-suffix="">0</span><span class="stat-label">Projects delivered</span></div>
+          <div class="stat"><span class="stat-value" data-target="110" data-suffix="">0</span><span class="stat-label">Story points shipped</span></div>
+          <div class="stat"><span class="stat-value" data-target="4" data-suffix="">0</span><span class="stat-label">Certifications</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sidebar-heading">Certifications</div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div class="cert-icon">🎓</div>
+            <div>
+              <div class="cert-title">MC: Dynamics 365 Customer Experience Analyst Associate</div>
+              <div class="cert-meta">Earned Jul 29, 2026 · ID DF78CD-DFEBU5</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-icon">🎓</div>
+            <div>
+              <div class="cert-title">Microsoft Copilot Studio</div>
+              <div class="cert-meta">Certified</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-icon">🎓</div>
+            <div>
+              <div class="cert-title">AI-Assisted Engineering Practitioner</div>
+              <div class="cert-meta">EPAM</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-icon">🎓</div>
+            <div>
+              <div class="cert-title">Prompt Engineering Advanced Practitioner</div>
+              <div class="cert-meta">EPAM</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="sidebar-heading">Career</div>
+        <ul class="career-list">
+          <li class="career-item">
+            <span class="career-dot"></span>
+            <div>
+              <div class="career-role">Senior Functional Engineer · EPAM Systems</div>
+              <div class="career-meta">Jul 2024 – Present</div>
+            </div>
+          </li>
+          <li class="career-item">
+            <span class="career-dot"></span>
+            <div>
+              <div class="career-role">CRM Consultant · BizBrolly Solutions</div>
+              <div class="career-meta">Jul 2024 – Jun 2025</div>
+            </div>
+          </li>
+          <li class="career-item">
+            <span class="career-dot"></span>
+            <div>
+              <div class="career-role">CRM Consultant · Globtier Infotech</div>
+              <div class="career-meta">Oct 2022 – Nov 2023</div>
+            </div>
+          </li>
+          <li class="career-item">
+            <span class="career-dot"></span>
+            <div>
+              <div class="career-role">Solution Consultant · Parallax Digital</div>
+              <div class="career-meta">Oct 2020 – Sep 2022</div>
+            </div>
+          </li>
+          <li class="career-item">
+            <span class="career-dot"></span>
+            <div>
+              <div class="career-role">SharePoint Developer · PYRT Holidays</div>
+              <div class="career-meta">Apr 2017 – Sep 2020</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="mailto:vishal451@live.com">vishal451@live.com</a>
+        <span>+91 99719 88396</span>
+        <span>Noida, India · Available globally</span>
+      </div>
+    </aside>
+
+    <main class="board-main">
+      <div class="board-toolbar">
+        <div class="swimlanes" id="swimlanes">
+          <button class="lane-tab active" data-filter="all">All work</button>
+          <button class="lane-tab" data-filter="sales"><span class="mod-dot sales"></span>D365 Sales</button>
+          <button class="lane-tab" data-filter="service"><span class="mod-dot service"></span>Customer Service</button>
+          <button class="lane-tab" data-filter="insights"><span class="mod-dot insights"></span>Customer Insights</button>
+          <button class="lane-tab" data-filter="power"><span class="mod-dot power"></span>Power Platform</button>
+        </div>
+        <button class="reset-btn" id="resetBtn">⟲ Reset board</button>
+      </div>
+
+      <div class="board" id="board"></div>
+
+      <div class="sprint-bar">
+        <div class="sprint-info">
+          <span class="sprint-name">Sprint 24 · Delivery progress</span>
+          <span class="sprint-detail" id="sprintDetail">0 of 0 delivered</span>
+        </div>
+        <div class="sprint-track"><div class="sprint-fill" id="sprintFill"></div></div>
+        <span class="sprint-pct" id="sprintPct">0%</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Project details">
+    <div class="modal-topbar">
+      <div class="modal-topbar-left">
+        <span class="modal-key" id="modalKey"></span>
+        <div class="modal-nav">
+          <button class="modal-nav-btn" id="modalPrev" aria-label="Previous ticket">‹</button>
+          <button class="modal-nav-btn" id="modalNext" aria-label="Next ticket">›</button>
+        </div>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-main">
+        <div class="modal-badges" id="modalBadges"></div>
+        <h1 class="modal-title" id="modalTitle"></h1>
+        <section class="modal-section">
+          <h2>Description</h2>
+          <div id="modalDescription"></div>
+        </section>
+        <section class="modal-section outcome-section">
+          <h2>Outcome</h2>
+          <p id="modalOutcome"></p>
+        </section>
+        <section class="modal-section">
+          <h2>Technology</h2>
+          <div class="tag-list" id="modalTags"></div>
+        </section>
+      </div>
+      <aside class="modal-sidebar">
+        <div class="meta-field"><span class="meta-label">Status</span><span class="meta-value" id="metaStatus"></span></div>
+        <div class="meta-field"><span class="meta-label">Type</span><span class="meta-value" id="metaType"></span></div>
+        <div class="meta-field"><span class="meta-label">Module</span><span class="meta-value" id="metaModule"></span></div>
+        <div class="meta-field"><span class="meta-label">Story Points</span><span class="meta-value" id="metaPoints"></span></div>
+        <div class="meta-field"><span class="meta-label">Assignee</span><span class="meta-value"><span class="mini-avatar">VS</span>Vishal Singh</span></div>
+        <div class="meta-field"><span class="meta-label">Location</span><span class="meta-value">Noida, India · Remote</span></div>
+        <a class="discuss-btn" id="discussBtn" href="#">Discuss this project →</a>
+        <div class="modal-sidebar-actions">
+          <button class="secondary-btn" id="copyLinkBtn" type="button">🔗 Copy link</button>
+          <button class="secondary-btn" id="copySummaryBtn" type="button">📋 Copy summary</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="palette-overlay" id="paletteOverlay">
+  <div class="palette">
+    <div class="palette-input-row">
+      <span class="palette-icon">⌕</span>
+      <input type="text" id="paletteInput" class="palette-input" placeholder="Jump to a ticket… (id, title, or tag)" autocomplete="off" />
+      <span class="palette-hint">Esc</span>
+    </div>
+    <div class="palette-results" id="paletteResults"></div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var COLUMNS = [
+    { id:'sales',    name:'D365 Sales',        color:'#579dff' },
+    { id:'service',  name:'Customer Service',  color:'#9f8fef' },
+    { id:'insights', name:'Customer Insights', color:'#e2b203' },
+    { id:'power',    name:'Power Platform',    color:'#00c7e6' }
+  ];
+
+  var TYPE_ICON = { Story:'📘', Epic:'⚡', Cert:'🎓', AI:'✨' };
+
+  var CARDS = [
+    {
+      id:'VS-001', column:'sales', type:'Story', status:'Done', points:8,
+      title:'Expo City Dubai — Full Lease Lifecycle on Property365',
+      description:[
+        "Implemented Property365 on top of Microsoft Dynamics 365 Sales to manage the complete lead-to-lease lifecycle for Expo City Dubai's commercial and retail leasing portfolio, replacing a manual, spreadsheet-driven process with a single system of record.",
+        "Configured multi-tier Delegation of Authority (DOA) approval workflows so lease terms above defined thresholds routed automatically to the right approver, and integrated Document Core Pack for SharePoint-backed generation, versioning, and storage of lease documents tied directly to each opportunity and lease record.",
+        "Worked closely with the leasing operations team to map real-world approval hierarchies and lease stage gates into the Property365 data model, ensuring the configuration held up against edge cases like amendments, renewals, and early terminations."
+      ],
+      outcome:"Cut lease cycle turnaround time significantly by removing manual approval chasing, gave leasing managers real-time visibility from first lead contact through to a signed lease, and eliminated version-control issues on lease documentation.",
+      tags:['Property365','D365 Sales','DOA Workflows','Document Core Pack','Power Automate']
+    },
+    {
+      id:'VS-002', column:'sales', type:'Story', status:'Done', points:13,
+      title:'Fujifilm Middle East — Opportunity-to-Order with Dual-Write',
+      description:[
+        "Built the end-to-end opportunity-to-order pipeline in D365 Sales for Fujifilm Middle East as part of Project Katana, including a configured Sales Quotation Lifecycle that standardised how quotes were drafted, revised, and approved before conversion to orders.",
+        "Implemented and monitored Dual-Write between Dynamics 365 Customer Engagement and Finance & Operations across accounts, products, exchange rates, and sales orders — running initial syncs, validating mapping setups, and troubleshooting sync errors such as missing product numbers or unresolved accounts. Maintained backups of the syncing tables and coordinated after-hours deployments to keep F&O production unaffected during CRM-side changes.",
+        "Configured price push logic from Supply Chain Management into CE so quotes always reflected live SCM pricing, including multi-currency conversion and base sell price logic across Fujifilm's regional entities in the Middle East."
+      ],
+      outcome:"Eliminated manual re-entry between sales and finance/operations systems, cut quote-to-order errors caused by stale pricing, and gave sales reps accurate, current multi-currency pricing at the point of quoting.",
+      tags:['Dual-Write','D365 F&O','Sales Quotation Lifecycle','Multi-Currency','D365 Sales']
+    },
+    {
+      id:'VS-003', column:'sales', type:'Story', status:'Done', points:5,
+      title:'Toly Malta — Lead Qualification & Auto-Distribution',
+      description:[
+        "Designed lead qualification and disqualification business rules in D365 Sales for Toly Malta — including legal entity defaults and industry sub-segment fields — filtering out low-quality or out-of-territory leads before they ever reached a sales rep's queue.",
+        "Built automated lead distribution logic that routed qualified leads to the correct territory or rep based on defined criteria, replacing a manual assignment process that had been a recurring source of delay.",
+        "Configured embedded forms and security roles so marketing could keep managing lead capture directly, and resolved qualification and disqualification bugs surfaced by the sales team, while sensitive lead and contact data stayed restricted to the appropriate roles."
+      ],
+      outcome:"Improved lead response time and rep productivity by ensuring only qualified leads entered active pipelines, with automatic routing removing manual triage entirely.",
+      tags:['D365 Sales','Business Rules','Lead Routing','Security Roles','Embedded Forms']
+    },
+    {
+      id:'VS-004', column:'sales', type:'Story', status:'Done', points:8,
+      title:'IOCL CARE1 — Custom Workflows for Petrochemical Sales',
+      description:[
+        "Delivered custom workflows and business rules for Indian Oil Corporation Limited's CARE1 programme, built specifically around petrochemical sales operations rather than a generic D365 Sales process.",
+        "Modelled distribution and contract structures unique to IOCL's petrochemical business, translating domain-specific approval and allocation logic into configuration and custom workflow steps.",
+        "Partnered with IOCL's business stakeholders to validate each workflow against real transaction scenarios before rollout, reducing the gap between out-of-the-box CRM behaviour and how the business actually operated."
+      ],
+      outcome:"Aligned D365 Sales tightly with IOCL's petrochemical sales operations, closing configuration gaps that a standard implementation would have left unresolved.",
+      tags:['D365 Sales','Custom Workflows','Business Rules','Petrochemical Domain']
+    },
+    {
+      id:'VS-005', column:'service', type:'Epic', status:'Done', points:21,
+      title:'India Post Payments Bank — Customer 360 on Finacle',
+      description:[
+        "Delivered a unified Customer 360 experience in D365 Customer Service for India Post Payments Bank, including hands-on testing of the CF-61 account-opening process synced from CRM into the Finacle core banking platform, across a network of 155,000+ post office touchpoints nationwide.",
+        "Worked as banking-domain consultant across an integrated lead-management solution spanning Finacle core banking, mobile banking, the Department of Post, the Liferay website, Dak Pay, and the merchant UPI app, alongside the banking service-management and marketing modules — leading delivery across 4 functional modules from SIT through to production go-live.",
+        "Worked through the full stabilisation cycle post go-live, resolving integration edge cases surfaced by production volumes that hadn't appeared in SIT."
+      ],
+      outcome:"Gave IPPB service agents a single, real-time view of banking customers spanning branch, mobile, digital, and post-office channels — a meaningful improvement in service resolution time at true national scale.",
+      tags:['D365 Customer Service','Finacle Integration','Customer 360','CF-61 Onboarding','SIT to Production']
+    },
+    {
+      id:'VS-006', column:'service', type:'Story', status:'Done', points:5,
+      title:'Toly Malta — Customer Onboarding & Defect Resolution',
+      description:[
+        "Built the customer onboarding workflow in D365 Customer Service for Toly Malta, covering intake, verification steps, and handoff to the servicing team.",
+        "Took ownership of defect triage and resolution through the stabilisation period — including missing permissions, broken Customer Insights journeys, missing company fields on forms, and AI Builder access for business-card scanning — working directly with QA to reproduce, prioritise, and close functional gaps surfaced during UAT.",
+        "Configured security roles and license assignments for marketing designers, sales, and CE teams, and resolved permission escalations for tools including Customer Voice and PowerApps Mobile."
+      ],
+      outcome:"Delivered a stable onboarding experience with a materially reduced defect backlog by go-live, giving the servicing team a clean handover.",
+      tags:['D365 Customer Service','Onboarding Workflow','Defect Resolution','UAT']
+    },
+    {
+      id:'VS-007', column:'service', type:'Story', status:'In Progress', points:13,
+      title:'Metrolinx PSME — Stakeholder Engagement Platform',
+      description:[
+        "Delivering the Proactive Stakeholder Management Enablement (PSME) platform on D365 Customer Service for Metrolinx, built around three pillars: planning and calendarising proactive community-engagement activity, delivering consistent stakeholder experiences — canvassing, virtual and community events, construction notices — across projects and regions, and measuring KPIs in real time for the Community Engagement, CPG, and Good Neighbor programs.",
+        "Ran discovery workshops to surface stakeholder pain points, groomed the sprint backlog and user stories with 65+ internal and external stakeholders, and designed a security model matrix to keep access tightly scoped across a 135-item product backlog.",
+        "Deployed CI/CD pipelines to streamline release delivery within a government transit environment, where change control and release discipline are considerably stricter than typical commercial delivery."
+      ],
+      outcome:"Streamlining stakeholder communication and case tracking across a large public-sector user base, with CI/CD pipelines cutting release friction sprint over sprint.",
+      tags:['D365 Customer Service','CI/CD','Government & Public Sector','Backlog Management']
+    },
+    {
+      id:'VS-008', column:'insights', type:'Story', status:'In Progress', points:13,
+      title:'Metrolinx DCJP — CDP Personalisation with Uniform Context',
+      description:[
+        "Contributing to a Customer Data Platform build for Metrolinx using Dynamics 365 Customer Insights – Data, combining Uniform Context signals to enable real-time personalisation across rider-facing channels.",
+        "Involved from the presale stage, helping shape the CDP architecture and solution approach during proposal and estimation before the engagement was won.",
+        "Working on the data modelling layer that unifies rider signals into a single customer profile, feeding downstream personalisation and communication use cases."
+      ],
+      outcome:"Building the data foundation for real-time, cross-channel personalisation for one of Canada's largest transit agencies, with early architecture decisions shaped during presale now paying off in delivery.",
+      tags:['Customer Insights - Data','CDP','Uniform Context','Personalisation','Presale']
+    },
+    {
+      id:'VS-009', column:'insights', type:'Story', status:'Done', points:8,
+      title:'Toly Malta — CI Journeys for Marketing Automation',
+      description:[
+        "Built customer journeys in Dynamics 365 Customer Insights – Journeys for Toly Malta, delivering personalised experiences from unified customer profiles and using behavioural and demographic signals to build segments, track engagement, and tailor outreach.",
+        "Configured segmentation and journey trigger logic so campaigns fired automatically based on customer behaviour and lifecycle stage, rather than relying on manually built distribution lists.",
+        "Delivered training and documentation on journey configuration, lead creation, and embedding video content directly into marketing emails, keeping usage consistent across UAT and production."
+      ],
+      outcome:"Enabled the marketing team to run targeted, automated campaigns without manual list-building, improving both campaign relevance and turnaround time.",
+      tags:['Customer Insights - Journeys','Marketing Automation','Segmentation']
+    },
+    {
+      id:'VS-010', column:'insights', type:'Story', status:'Done', points:8,
+      title:'IPPB — Loyalty Rule Engine for Points & Ratings',
+      description:[
+        "Designed and built a loyalty module rule engine for India Post Payments Bank within the Customer Insights ecosystem, calculating customer ratings and loyalty points across a multi-channel banking footprint.",
+        "Modelled rules so that activity from branch, post office, and digital channels was treated consistently when computing points and ratings, avoiding channel-specific inconsistencies in how customers were rewarded."
+      ],
+      outcome:"Delivered a scalable points and ratings engine that treats customer activity consistently across every banking channel in the ecosystem.",
+      tags:['Customer Insights','Rule Engine','Loyalty Programme','Multi-Channel Banking']
+    },
+    {
+      id:'VS-011', column:'power', type:'Cert', status:'Active', points:'Cert',
+      title:'Microsoft Copilot Studio — AI-Driven CRM Automation',
+      description:[
+        "Certified in Microsoft Copilot Studio, covering the design, configuration, and deployment of AI-driven copilots and automation layered on top of the Power Platform and Dynamics 365.",
+        "Applying this directly to live D365 CE implementations — building conversational, AI-assisted automation that sits on top of existing Sales and Customer Service configurations rather than replacing them."
+      ],
+      outcome:"Certified, applied capability to design and ship Copilot-driven automation inside live D365 CE environments, extending traditional CRM configuration with conversational AI.",
+      tags:['Copilot Studio','Power Platform','AI Automation','Certification']
+    },
+    {
+      id:'VS-012', column:'power', type:'Story', status:'Done', points:5,
+      title:'Power Automate — Lease Documents & DOA Approvals',
+      description:[
+        "Built Power Automate flows for automated lease document generation and Delegation of Authority approval routing, integrated into the Expo City Dubai Property365 implementation.",
+        "Flows trigger on lease-stage changes to generate documents from templates and route multi-tier approvals automatically, removing manual document preparation and approval chasing from the leasing team's workload."
+      ],
+      outcome:"Cut manual document prep and approval follow-up, giving leasing operations a fully automated document-to-approval chain end to end.",
+      tags:['Power Automate','DOA Workflows','Document Generation','Property365']
+    },
+    {
+      id:'VS-013', column:'power', type:'AI', status:'In Progress', points:3,
+      title:'AI-Assisted Delivery — Prompt Engineering in Documentation',
+      description:[
+        "Applying advanced prompt engineering — backed by the EPAM Prompt Engineering Advanced Practitioner and AI-Assisted Engineering Practitioner certifications — to live delivery documentation, solution design docs, and functional specification authoring.",
+        "Building reusable prompt patterns for common documentation tasks so authoring time drops while consistency across documents improves, rather than treating each document as a one-off writing exercise."
+      ],
+      outcome:"Ongoing — using AI-assisted workflows to speed up delivery documentation without sacrificing quality or consistency across engagements.",
+      tags:['Prompt Engineering','AI-Assisted Engineering','Documentation Automation']
+    }
+  ];
+
+  var INITIAL_COLUMNS = {};
+  CARDS.forEach(function(c){ INITIAL_COLUMNS[c.id] = c.column; });
+
+  var STORAGE_KEY = 'vs-board-state-v1';
+  var RECENT_KEY = 'vs-recent-tickets-v1';
+  var currentFilter = 'all';
+  var currentModalId = null;
+  var recentViewed = [];
+
+  function isMobile(){
+    return window.matchMedia('(max-width:768px)').matches;
+  }
+
+  function statusSlug(status){
+    return status.toLowerCase().replace(/\s+/g,'-');
+  }
+
+  function pointsLabel(card){
+    return typeof card.points === 'number' ? (card.points + ' SP') : card.points;
+  }
+
+  function moduleName(id){
+    var m = COLUMNS.filter(function(c){ return c.id === id; })[0];
+    return m ? m.name : id;
+  }
+
+  function h(tag, attrs){
+    var e = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function(k){
+      var v = attrs[k];
+      if(k === 'class'){ e.className = v; }
+      else if(k === 'draggable'){ e.draggable = v; }
+      else { e.setAttribute(k, v); }
+    });
+    for(var i = 2; i < arguments.length; i++){
+      var child = arguments[i];
+      if(child === null || child === undefined) continue;
+      if(typeof child === 'string'){ e.appendChild(document.createTextNode(child)); }
+      else { e.appendChild(child); }
+    }
+    return e;
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        resolve();
+      }catch(e){ reject(e); }
+    });
+  }
+
+  /* ---------- Toasts ---------- */
+  function showToast(msg){
+    var stack = document.getElementById('toastStack');
+    var t = h('div', { class:'toast' }, msg);
+    stack.appendChild(t);
+    requestAnimationFrame(function(){ t.classList.add('show'); });
+    setTimeout(function(){
+      t.classList.remove('show');
+      setTimeout(function(){ t.remove(); }, 300);
+    }, 2400);
+  }
+
+  /* ---------- Persistence ---------- */
+  function persistBoardState(){
+    var map = {};
+    CARDS.forEach(function(c){ map[c.id] = c.column; });
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); }catch(e){}
+  }
+
+  function loadBoardState(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      var map = JSON.parse(raw);
+      CARDS.forEach(function(c){
+        if(map[c.id] && COLUMNS.some(function(col){ return col.id === map[c.id]; })){
+          c.column = map[c.id];
+        }
+      });
+    }catch(e){}
+  }
+
+  /* ---------- Card + board rendering ---------- */
+  function createCardElement(card){
+    var typeBadge = h('span', { class:'badge type-' + card.type.toLowerCase() },
+      h('span', { class:'badge-icon' }, TYPE_ICON[card.type]), ' ' + card.type
+    );
+    var top = h('div', { class:'card-top' },
+      h('span', { class:'ticket-key' }, card.id),
+      typeBadge
+    );
+    var title = h('h3', { class:'card-title' }, card.title);
+
+    var statusBadge = h('span', { class:'badge badge-status status-' + statusSlug(card.status) }, card.status);
+    var spPill = h('span', { class:'sp-pill' }, pointsLabel(card));
+    var footerLeft = h('div', { class:'card-footer-left' }, statusBadge, spPill);
+    var avatar = h('div', { class:'avatar', title:'Vishal Singh' }, 'VS');
+    var footer = h('div', { class:'card-footer' }, footerLeft, avatar);
+
+    var seeDetails = h('button', { class:'see-details', type:'button' }, 'See details →');
+    seeDetails.addEventListener('click', function(e){
+      e.stopPropagation();
+      openModal(card.id);
+    });
+
+    var cardEl = h('div', { class:'card', draggable: !isMobile() }, top, title, footer, seeDetails);
+    cardEl.dataset.id = card.id;
+
+    cardEl.addEventListener('dragstart', function(e){
+      if(isMobile()){ e.preventDefault(); return; }
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', card.id);
+      requestAnimationFrame(function(){ cardEl.classList.add('dragging'); });
+    });
+    cardEl.addEventListener('dragend', function(){
+      cardEl.classList.remove('dragging');
+    });
+
+    return cardEl;
+  }
+
+  function attachDropZone(body, columnId){
+    body.addEventListener('dragover', function(e){
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      body.classList.add('drag-over');
+    });
+    body.addEventListener('dragleave', function(e){
+      if(!body.contains(e.relatedTarget)){
+        body.classList.remove('drag-over');
+      }
+    });
+    body.addEventListener('drop', function(e){
+      e.preventDefault();
+      body.classList.remove('drag-over');
+      var id = e.dataTransfer.getData('text/plain');
+      var card = CARDS.filter(function(c){ return c.id === id; })[0];
+      if(card && card.column !== columnId){
+        card.column = columnId;
+        renderBoard(currentFilter);
+        persistBoardState();
+        showToast('Moved ' + card.id + ' → ' + moduleName(columnId));
+        var newEl = document.querySelector('.card[data-id="' + card.id + '"]');
+        if(newEl){
+          newEl.classList.add('just-dropped');
+          setTimeout(function(){ newEl.classList.remove('just-dropped'); }, 700);
+        }
+      }
+    });
+  }
+
+  function buildBoardSkeleton(){
+    var board = document.getElementById('board');
+    board.innerHTML = '';
+    COLUMNS.forEach(function(col){
+      var header = h('div', { class:'column-header' },
+        h('span', { class:'col-dot', style:'background:' + col.color }),
+        h('span', { class:'col-name' }, col.name),
+        h('span', { class:'col-count', id:'colcount-' + col.id }, '0')
+      );
+      var body = h('div', { class:'column-body' });
+      body.setAttribute('data-column', col.id);
+      attachDropZone(body, col.id);
+      var columnEl = h('div', { class:'column' }, header, body);
+      columnEl.setAttribute('data-column', col.id);
+      board.appendChild(columnEl);
+    });
+  }
+
+  function renderBoard(filter){
+    currentFilter = filter;
+
+    COLUMNS.forEach(function(col){
+      var columnEl = document.querySelector('.column[data-column="' + col.id + '"]');
+      var visible = filter === 'all' || filter === col.id;
+      columnEl.style.display = visible ? '' : 'none';
+
+      var body = columnEl.querySelector('.column-body');
+      body.innerHTML = '';
+      var cardsInCol = CARDS.filter(function(c){ return c.column === col.id; });
+      if(cardsInCol.length === 0){
+        body.appendChild(h('div', { class:'empty-state' },
+          h('div', { class:'empty-icon' }, '🗂️'),
+          h('div', { class:'empty-text' }, 'No items in this view')
+        ));
+      } else {
+        cardsInCol.forEach(function(c){ body.appendChild(createCardElement(c)); });
+      }
+    });
+
+    updateCounts();
+  }
+
+  function updateCounts(){
+    document.getElementById('count-all').textContent = CARDS.length;
+    COLUMNS.forEach(function(col){
+      var n = CARDS.filter(function(c){ return c.column === col.id; }).length;
+      var sidebarCount = document.getElementById('count-' + col.id);
+      if(sidebarCount) sidebarCount.textContent = n;
+      var colCount = document.getElementById('colcount-' + col.id);
+      if(colCount) colCount.textContent = n;
+    });
+  }
+
+  function setActiveFilter(filter){
+    document.querySelectorAll('[data-filter]').forEach(function(btn){
+      btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
+    });
+    renderBoard(filter);
+    if(isMobile()) closeSidebar();
+  }
+
+  document.querySelectorAll('[data-filter]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setActiveFilter(btn.getAttribute('data-filter'));
+    });
+  });
+
+  /* ---------- Sprint bar ---------- */
+  function initSprintBar(){
+    var done = CARDS.filter(function(c){ return c.status === 'Done'; }).length;
+    var total = CARDS.length;
+    var pct = Math.round((done / total) * 100);
+    document.getElementById('sprintDetail').textContent = done + ' of ' + total + ' delivered';
+    document.getElementById('sprintPct').textContent = pct + '%';
+    requestAnimationFrame(function(){
+      setTimeout(function(){
+        document.getElementById('sprintFill').style.width = pct + '%';
+      }, 150);
+    });
+  }
+
+  /* ---------- Reset ---------- */
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    CARDS.forEach(function(c){ c.column = INITIAL_COLUMNS[c.id]; });
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    setActiveFilter('all');
+    showToast('Board reset to original layout');
+  });
+
+  /* ---------- Recently viewed ---------- */
+  function loadRecent(){
+    try{
+      var raw = localStorage.getItem(RECENT_KEY);
+      recentViewed = raw ? JSON.parse(raw) : [];
+    }catch(e){ recentViewed = []; }
+  }
+
+  function pushRecent(id){
+    recentViewed = recentViewed.filter(function(x){ return x !== id; });
+    recentViewed.unshift(id);
+    recentViewed = recentViewed.slice(0, 4);
+    try{ localStorage.setItem(RECENT_KEY, JSON.stringify(recentViewed)); }catch(e){}
+    renderRecentTrail();
+  }
+
+  function renderRecentTrail(){
+    var wrap = document.getElementById('recentTrail');
+    wrap.innerHTML = '';
+    if(recentViewed.length === 0){ wrap.style.display = 'none'; return; }
+    wrap.style.display = 'flex';
+    wrap.appendChild(h('span', { class:'recent-label' }, 'Recent:'));
+    recentViewed.forEach(function(id){
+      var card = CARDS.filter(function(c){ return c.id === id; })[0];
+      if(!card) return;
+      var chip = h('button', { class:'recent-chip', type:'button', title:card.title }, id);
+      chip.addEventListener('click', function(){ openModal(id); });
+      wrap.appendChild(chip);
+    });
+  }
+
+  /* ---------- Modal ---------- */
+  var modalOverlay = document.getElementById('modalOverlay');
+
+  function openModal(id){
+    var card = CARDS.filter(function(c){ return c.id === id; })[0];
+    if(!card) return;
+
+    currentModalId = id;
+
+    document.getElementById('modalKey').textContent = card.id;
+
+    var badgesWrap = document.getElementById('modalBadges');
+    badgesWrap.innerHTML = '';
+    badgesWrap.appendChild(h('span', { class:'badge type-' + card.type.toLowerCase() },
+      h('span', { class:'badge-icon' }, TYPE_ICON[card.type]), ' ' + card.type));
+    badgesWrap.appendChild(h('span', { class:'badge badge-status status-' + statusSlug(card.status) }, card.status));
+
+    document.getElementById('modalTitle').textContent = card.title;
+
+    var descWrap = document.getElementById('modalDescription');
+    descWrap.innerHTML = '';
+    card.description.forEach(function(p){ descWrap.appendChild(h('p', {}, p)); });
+
+    document.getElementById('modalOutcome').textContent = card.outcome;
+
+    var tagsWrap = document.getElementById('modalTags');
+    tagsWrap.innerHTML = '';
+    card.tags.forEach(function(t){ tagsWrap.appendChild(h('span', { class:'tech-tag' }, t)); });
+
+    document.getElementById('metaStatus').textContent = card.status;
+    document.getElementById('metaType').textContent = card.type;
+
+    var metaModule = document.getElementById('metaModule');
+    metaModule.innerHTML = '';
+    metaModule.appendChild(h('span', { class:'mod-dot ' + card.column }));
+    metaModule.appendChild(document.createTextNode(moduleName(card.column)));
+
+    document.getElementById('metaPoints').textContent = pointsLabel(card);
+
+    var subject = encodeURIComponent("Let's talk about " + card.id + ' — ' + card.title);
+    var body = encodeURIComponent("Hi Vishal,\n\nI came across the " + card.title + " project on your portfolio board and would like to discuss a potential opportunity.\n\n");
+    document.getElementById('discussBtn').setAttribute('href', 'mailto:vishal451@live.com?subject=' + subject + '&body=' + body);
+
+    modalOverlay.classList.add('open');
+    try{ history.replaceState(null, '', '#' + encodeURIComponent(id)); }catch(e){}
+
+    pushRecent(id);
+  }
+
+  function closeModal(){
+    modalOverlay.classList.remove('open');
+    currentModalId = null;
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  }
+
+  function navigateModal(delta){
+    if(!currentModalId) return;
+    var idx = -1;
+    for(var i = 0; i < CARDS.length; i++){
+      if(CARDS[i].id === currentModalId){ idx = i; break; }
+    }
+    if(idx === -1) return;
+    var nextIdx = (idx + delta + CARDS.length) % CARDS.length;
+    openModal(CARDS[nextIdx].id);
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalPrev').addEventListener('click', function(){ navigateModal(-1); });
+  document.getElementById('modalNext').addEventListener('click', function(){ navigateModal(1); });
+  modalOverlay.addEventListener('click', function(e){
+    if(e.target === modalOverlay) closeModal();
+  });
+
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    if(!currentModalId) return;
+    var url = location.origin + location.pathname + '#' + currentModalId;
+    copyText(url).then(function(){
+      showToast('Link copied to clipboard');
+    }).catch(function(){
+      showToast('Could not copy link');
+    });
+  });
+
+  document.getElementById('copySummaryBtn').addEventListener('click', function(){
+    var card = CARDS.filter(function(c){ return c.id === currentModalId; })[0];
+    if(!card) return;
+    var lines = [];
+    lines.push(card.id + ' — ' + card.title);
+    lines.push('Status: ' + card.status + ' · Type: ' + card.type + ' · Module: ' + moduleName(card.column) + ' · ' + pointsLabel(card));
+    lines.push('');
+    lines.push('Description:');
+    card.description.forEach(function(p){ lines.push(p); });
+    lines.push('');
+    lines.push('Outcome: ' + card.outcome);
+    lines.push('');
+    lines.push('Technology: ' + card.tags.join(', '));
+    lines.push('');
+    lines.push('Vishal Singh · D365 CE Consultant · Noida, India · Remote');
+    lines.push('vishal451@live.com · +91 99719 88396');
+    copyText(lines.join('\n')).then(function(){
+      showToast('Summary copied to clipboard');
+    }).catch(function(){
+      showToast('Could not copy summary');
+    });
+  });
+
+  /* ---------- Command palette ---------- */
+  var paletteOverlay = document.getElementById('paletteOverlay');
+  var paletteInput = document.getElementById('paletteInput');
+  var paletteResults = document.getElementById('paletteResults');
+  var paletteMatches = [];
+  var paletteActiveIndex = 0;
+
+  function openPalette(){
+    paletteOverlay.classList.add('open');
+    paletteInput.value = '';
+    renderPaletteResults('');
+    setTimeout(function(){ paletteInput.focus(); }, 10);
+  }
+  function closePalette(){
+    paletteOverlay.classList.remove('open');
+  }
+
+  function renderPaletteResults(query){
+    var q = query.trim().toLowerCase();
+    paletteMatches = CARDS.filter(function(c){
+      if(!q) return true;
+      if(c.id.toLowerCase().indexOf(q) > -1) return true;
+      if(c.title.toLowerCase().indexOf(q) > -1) return true;
+      for(var i = 0; i < c.tags.length; i++){
+        if(c.tags[i].toLowerCase().indexOf(q) > -1) return true;
+      }
+      return false;
+    });
+    paletteActiveIndex = 0;
+    paletteResults.innerHTML = '';
+
+    if(paletteMatches.length === 0){
+      paletteResults.appendChild(h('div', { class:'palette-empty' }, 'No tickets match "' + query + '"'));
+      return;
+    }
+
+    paletteMatches.forEach(function(c, i){
+      var col = COLUMNS.filter(function(col){ return col.id === c.column; })[0];
+      var item = h('div', { class:'palette-item' + (i === 0 ? ' active' : '') },
+        h('span', { class:'palette-item-module', style:'background:' + (col ? col.color : '#999') }),
+        h('span', { class:'palette-item-key' }, c.id),
+        h('span', { class:'palette-item-title' }, c.title)
+      );
+      item.addEventListener('click', function(){
+        closePalette();
+        openModal(c.id);
+      });
+      paletteResults.appendChild(item);
+    });
+  }
+
+  function updatePaletteActive(){
+    var items = paletteResults.querySelectorAll('.palette-item');
+    items.forEach(function(el, i){
+      el.classList.toggle('active', i === paletteActiveIndex);
+    });
+    if(items[paletteActiveIndex]) items[paletteActiveIndex].scrollIntoView({ block:'nearest' });
+  }
+
+  document.getElementById('paletteTrigger').addEventListener('click', openPalette);
+  paletteOverlay.addEventListener('click', function(e){
+    if(e.target === paletteOverlay) closePalette();
+  });
+  paletteInput.addEventListener('input', function(){
+    renderPaletteResults(paletteInput.value);
+  });
+  paletteInput.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowDown'){
+      e.preventDefault(); e.stopPropagation();
+      paletteActiveIndex = Math.min(paletteActiveIndex + 1, paletteMatches.length - 1);
+      updatePaletteActive();
+    } else if(e.key === 'ArrowUp'){
+      e.preventDefault(); e.stopPropagation();
+      paletteActiveIndex = Math.max(paletteActiveIndex - 1, 0);
+      updatePaletteActive();
+    } else if(e.key === 'Enter'){
+      e.preventDefault(); e.stopPropagation();
+      if(paletteMatches[paletteActiveIndex]){
+        closePalette();
+        openModal(paletteMatches[paletteActiveIndex].id);
+      }
+    } else if(e.key === 'Escape'){
+      e.stopPropagation();
+      closePalette();
+    }
+  });
+
+  /* ---------- Global keyboard shortcuts ---------- */
+  document.addEventListener('keydown', function(e){
+    var mod = e.metaKey || e.ctrlKey;
+    if(mod && e.key.toLowerCase() === 'k'){
+      e.preventDefault();
+      openPalette();
+      return;
+    }
+    if(paletteOverlay.classList.contains('open')) return;
+    if(!modalOverlay.classList.contains('open')) return;
+    if(e.key === 'Escape'){ closeModal(); }
+    else if(e.key === 'ArrowRight'){ navigateModal(1); }
+    else if(e.key === 'ArrowLeft'){ navigateModal(-1); }
+  });
+
+  /* ---------- Mobile sidebar drawer ---------- */
+  var sidebar = document.getElementById('sidebar');
+  var sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+  function openSidebar(){
+    sidebar.classList.add('open');
+    sidebarBackdrop.classList.add('open');
+  }
+  function closeSidebar(){
+    sidebar.classList.remove('open');
+    sidebarBackdrop.classList.remove('open');
+  }
+  document.getElementById('mobileMenuBtn').addEventListener('click', function(){
+    sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+  });
+  sidebarBackdrop.addEventListener('click', closeSidebar);
+
+  /* ---------- Theme toggle ---------- */
+  var themeToggle = document.getElementById('themeToggle');
+  function applyThemeIcon(){
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    themeToggle.textContent = isLight ? '☀️' : '🌙';
+    themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  themeToggle.addEventListener('click', function(){
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if(isLight){
+      document.documentElement.removeAttribute('data-theme');
+      try{ localStorage.setItem('vs-theme', 'dark'); }catch(e){}
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+      try{ localStorage.setItem('vs-theme', 'light'); }catch(e){}
+    }
+    applyThemeIcon();
+  });
+
+  /* ---------- Count-up stats ---------- */
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    var duration = 1100;
+    var start = null;
+    function step(ts){
+      if(start === null) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target) + suffix;
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function initStatsObserver(){
+    var stats = document.querySelectorAll('.stat-value');
+    if('IntersectionObserver' in window){
+      var seen = new WeakSet();
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting && !seen.has(entry.target)){
+            seen.add(entry.target);
+            animateCount(entry.target);
+          }
+        });
+      }, { threshold:0.4 });
+      stats.forEach(function(el){ observer.observe(el); });
+    } else {
+      stats.forEach(animateCount);
+    }
+  }
+
+  /* ---------- Resize handling ---------- */
+  var resizeTimer;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      renderBoard(currentFilter);
+      if(!isMobile()) closeSidebar();
+    }, 180);
+  });
+
+  /* ---------- Init ---------- */
+  loadBoardState();
+  buildBoardSkeleton();
+  renderBoard('all');
+  initSprintBar();
+  initStatsObserver();
+  loadRecent();
+  renderRecentTrail();
+  applyThemeIcon();
+
+  var initialHash = decodeURIComponent(location.hash.replace('#', ''));
+  if(initialHash && CARDS.some(function(c){ return c.id === initialHash; })){
+    openModal(initialHash);
+  }
+
+})();
+</script>
+</body>
 </html>
