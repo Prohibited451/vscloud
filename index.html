@@ -72,6 +72,7 @@
   }
 
   *{box-sizing:border-box;}
+  *{transition:background-color .28s ease, border-color .28s ease, color .28s ease;}
   html,body{margin:0;padding:0;}
   body{
     background:var(--bg);
@@ -224,6 +225,7 @@
   .mod-dot.service{background:var(--service);}
   .mod-dot.insights{background:var(--insights);}
   .mod-dot.power{background:var(--power);}
+  .mod-dot.project{background:var(--text-low);}
 
   .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .stat{background:var(--stat-bg);border:1px solid var(--border);border-radius:7px;padding:9px 10px;}
@@ -261,6 +263,11 @@
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     padding:12px 16px;border-bottom:1px solid var(--border);flex:0 0 auto;
   }
+  .board-toolbar-secondary{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 16px 12px;border-bottom:1px solid var(--border);flex:0 0 auto;
+  }
+  .toolbar-secondary-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-low);flex:0 0 auto;white-space:nowrap;}
   .swimlanes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
   .swimlanes::-webkit-scrollbar{display:none;}
   .lane-tab{
@@ -370,7 +377,7 @@
   .status-in-progress{background:var(--blue);}
   .status-active{background:var(--purple);}
 
-  .sp-pill{
+  .ms-pill{
     background:#f1f2f4;color:var(--card-text-soft);
     font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;
   }
@@ -381,11 +388,13 @@
     font-size:9.5px;font-weight:700;font-family:var(--font-head);
   }
   .see-details{
-    align-self:flex-start;background:none;border:none;padding:0;
-    color:var(--blue);font-size:12px;font-weight:600;
-    transition:color .12s ease;
+    align-self:flex-start;
+    background:rgba(12,102,228,0.09);border:none;
+    padding:6px 12px;border-radius:999px;
+    color:var(--blue);font-size:12px;font-weight:700;
+    transition:background .15s ease,color .15s ease,transform .15s ease;
   }
-  .see-details:hover{color:#0055cc;text-decoration:underline;}
+  .see-details:hover{background:var(--blue);color:#fff;transform:translateY(-1px);}
 
   /* ---------- Sprint bar ---------- */
   .sprint-bar{
@@ -410,18 +419,20 @@
   .modal-overlay{
     position:fixed;inset:0;z-index:1000;
     background:rgba(9,12,15,0.72);
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
     display:flex;align-items:stretch;justify-content:stretch;
     opacity:0;pointer-events:none;
-    transition:opacity .18s ease;
+    transition:opacity .32s cubic-bezier(.16,1,.3,1);
   }
   .modal-overlay.open{opacity:1;pointer-events:auto;}
   .modal{
     background:var(--card-bg);color:var(--card-text);
     width:100%;height:100%;display:flex;flex-direction:column;
-    transform:translateY(14px);transition:transform .22s ease;
+    transform:translateY(18px) scale(.985);
+    transition:transform .38s cubic-bezier(.16,1,.3,1);
     overflow:hidden;
   }
-  .modal-overlay.open .modal{transform:translateY(0);}
+  .modal-overlay.open .modal{transform:translateY(0) scale(1);}
   .modal-topbar{
     flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
     padding:14px 24px;border-bottom:1px solid var(--card-border);
@@ -504,10 +515,11 @@
   .palette-overlay{
     position:fixed;inset:0;z-index:1200;
     background:rgba(9,12,15,0.55);
+    backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
     display:flex;align-items:flex-start;justify-content:center;
     padding-top:12vh;
     opacity:0;pointer-events:none;
-    transition:opacity .15s ease;
+    transition:opacity .22s cubic-bezier(.16,1,.3,1);
   }
   .palette-overlay.open{opacity:1;pointer-events:auto;}
   .palette{
@@ -515,9 +527,9 @@
     background:#fff;border-radius:10px;overflow:hidden;
     box-shadow:0 24px 60px rgba(0,0,0,0.45);
     display:flex;flex-direction:column;
-    transform:translateY(-8px);transition:transform .15s ease;
+    transform:translateY(-10px) scale(.98);transition:transform .28s cubic-bezier(.16,1,.3,1);
   }
-  .palette-overlay.open .palette{transform:translateY(0);}
+  .palette-overlay.open .palette{transform:translateY(0) scale(1);}
   .palette-input-row{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--card-border);flex:0 0 auto;}
   .palette-icon{color:var(--card-text-soft);font-size:15px;}
   .palette-input{flex:1;border:none;outline:none;font-size:15px;font-family:var(--font-body);color:var(--card-text);}
@@ -543,6 +555,47 @@
   }
   .toast.show{opacity:1;transform:translateY(0);}
 
+  /* ---------- Glossary ---------- */
+  .glossary-overlay{
+    position:fixed;inset:0;z-index:1200;
+    background:rgba(9,12,15,0.55);
+    backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+    display:flex;align-items:flex-start;justify-content:center;
+    padding-top:10vh;
+    opacity:0;pointer-events:none;
+    transition:opacity .22s cubic-bezier(.16,1,.3,1);
+  }
+  .glossary-overlay.open{opacity:1;pointer-events:auto;}
+  .glossary-panel{
+    width:620px;max-width:92vw;max-height:76vh;
+    background:#fff;border-radius:10px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,0.45);
+    display:flex;flex-direction:column;
+    transform:translateY(-10px) scale(.98);transition:transform .28s cubic-bezier(.16,1,.3,1);
+  }
+  .glossary-overlay.open .glossary-panel{transform:translateY(0) scale(1);}
+  .glossary-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 20px;border-bottom:1px solid var(--card-border);flex:0 0 auto;
+  }
+  .glossary-title{font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--card-text);}
+  .glossary-body{overflow-y:auto;padding:6px 0;}
+  .glossary-list{display:flex;flex-direction:column;}
+  .glossary-row{display:flex;gap:16px;padding:12px 20px;border-bottom:1px solid #f1f2f4;}
+  .glossary-row:last-child{border-bottom:none;}
+  .glossary-term{flex:0 0 118px;font-family:var(--font-head);font-weight:700;font-size:12.5px;color:var(--card-text);}
+  .glossary-def{margin:0;flex:1;font-size:13px;line-height:1.6;color:var(--card-text-soft);}
+
+  /* ---------- Resume CTA ---------- */
+  .resume-btn{
+    display:flex;align-items:center;gap:4px;
+    background:rgba(12,102,228,0.14);border:1px solid rgba(12,102,228,0.45);
+    color:var(--blue);font-size:12px;font-weight:700;
+    padding:6px 12px;border-radius:999px;white-space:nowrap;
+    transition:background .15s ease,color .15s ease,transform .15s ease;
+  }
+  .resume-btn:hover{background:var(--blue);color:#fff;transform:translateY(-1px);}
+
   /* ---------- Responsive ---------- */
   @media (max-width:1100px){
     .recent-trail{display:none !important;}
@@ -552,6 +605,8 @@
   }
   @media (max-width:640px){
     .palette-trigger-label,.palette-trigger .kbd{display:none;}
+    .resume-label{display:none;}
+    .resume-btn{padding:6px 9px;}
   }
   @media (max-width:480px){
     .palette-trigger{display:none;}
@@ -616,6 +671,8 @@
     </div>
     <div class="topbar-right">
       <div class="opportunity-pill"><span class="pulse-dot"></span>Open to opportunities</div>
+      <a class="resume-btn" id="resumeDownload" href="Vishal-Singh-D365-CE-Resume.pdf" download="Vishal-Singh-D365-CE-Resume.pdf" aria-label="Download resume">⬇<span class="resume-label"> Résumé</span></a>
+      <button class="topbar-icon-btn" id="glossaryToggle" aria-label="Open glossary" title="Glossary">❔</button>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
       <a class="topbar-icon-btn" href="mailto:vishal451@live.com" title="Email Vishal" aria-label="Email Vishal">✉</a>
       <div class="topbar-avatar" title="Vishal Singh">VS</div>
@@ -653,11 +710,25 @@
       </div>
 
       <div>
+        <div class="sidebar-heading">Projects</div>
+        <ul class="module-list" id="projectList">
+          <li><button class="module-link active" data-project-filter="all"><span class="mod-dot all"></span>All projects<span class="mod-count" id="pcount-all">0</span></button></li>
+          <li><button class="module-link" data-project-filter="expo-city"><span class="mod-dot project"></span>Expo City Dubai<span class="mod-count" id="pcount-expo-city">0</span></button></li>
+          <li><button class="module-link" data-project-filter="fujifilm"><span class="mod-dot project"></span>Fujifilm Middle East<span class="mod-count" id="pcount-fujifilm">0</span></button></li>
+          <li><button class="module-link" data-project-filter="toly-malta"><span class="mod-dot project"></span>Toly Malta<span class="mod-count" id="pcount-toly-malta">0</span></button></li>
+          <li><button class="module-link" data-project-filter="iocl"><span class="mod-dot project"></span>IOCL<span class="mod-count" id="pcount-iocl">0</span></button></li>
+          <li><button class="module-link" data-project-filter="ippb"><span class="mod-dot project"></span>India Post Payments Bank<span class="mod-count" id="pcount-ippb">0</span></button></li>
+          <li><button class="module-link" data-project-filter="metrolinx"><span class="mod-dot project"></span>Metrolinx<span class="mod-count" id="pcount-metrolinx">0</span></button></li>
+          <li><button class="module-link" data-project-filter="internal"><span class="mod-dot project"></span>Certifications & AI Practice<span class="mod-count" id="pcount-internal">0</span></button></li>
+        </ul>
+      </div>
+
+      <div>
         <div class="sidebar-heading">Snapshot</div>
         <div class="stats-grid">
           <div class="stat"><span class="stat-value" data-target="9" data-suffix="+">0</span><span class="stat-label">Years experience</span></div>
           <div class="stat"><span class="stat-value" data-target="13" data-suffix="">0</span><span class="stat-label">Projects delivered</span></div>
-          <div class="stat"><span class="stat-value" data-target="110" data-suffix="">0</span><span class="stat-label">Story points shipped</span></div>
+          <div class="stat"><span class="stat-value" data-target="6" data-suffix="">0</span><span class="stat-label">Client engagements</span></div>
           <div class="stat"><span class="stat-value" data-target="4" data-suffix="">0</span><span class="stat-label">Certifications</span></div>
         </div>
       </div>
@@ -755,6 +826,19 @@
         </div>
         <button class="reset-btn" id="resetBtn">⟲ Reset board</button>
       </div>
+      <div class="board-toolbar-secondary">
+        <span class="toolbar-secondary-label">Projects</span>
+        <div class="swimlanes" id="projectTabs">
+          <button class="lane-tab active" data-project-filter="all">All projects</button>
+          <button class="lane-tab" data-project-filter="expo-city">Expo City Dubai</button>
+          <button class="lane-tab" data-project-filter="fujifilm">Fujifilm Middle East</button>
+          <button class="lane-tab" data-project-filter="toly-malta">Toly Malta</button>
+          <button class="lane-tab" data-project-filter="iocl">IOCL</button>
+          <button class="lane-tab" data-project-filter="ippb">India Post Payments Bank</button>
+          <button class="lane-tab" data-project-filter="metrolinx">Metrolinx</button>
+          <button class="lane-tab" data-project-filter="internal">Certifications & AI</button>
+        </div>
+      </div>
 
       <div class="board" id="board"></div>
 
@@ -803,7 +887,7 @@
         <div class="meta-field"><span class="meta-label">Status</span><span class="meta-value" id="metaStatus"></span></div>
         <div class="meta-field"><span class="meta-label">Type</span><span class="meta-value" id="metaType"></span></div>
         <div class="meta-field"><span class="meta-label">Module</span><span class="meta-value" id="metaModule"></span></div>
-        <div class="meta-field"><span class="meta-label">Story Points</span><span class="meta-value" id="metaPoints"></span></div>
+        <div class="meta-field"><span class="meta-label">Months Spent</span><span class="meta-value" id="metaMonths"></span></div>
         <div class="meta-field"><span class="meta-label">Assignee</span><span class="meta-value"><span class="mini-avatar">VS</span>Vishal Singh</span></div>
         <div class="meta-field"><span class="meta-label">Location</span><span class="meta-value">Noida, India · Remote</span></div>
         <a class="discuss-btn" id="discussBtn" href="#">Discuss this project →</a>
@@ -827,6 +911,28 @@
   </div>
 </div>
 
+<div class="glossary-overlay" id="glossaryOverlay">
+  <div class="glossary-panel">
+    <div class="glossary-header">
+      <span class="glossary-title">Board Glossary</span>
+      <button class="modal-close" id="glossaryClose" aria-label="Close">✕</button>
+    </div>
+    <div class="glossary-body">
+      <div class="glossary-list">
+        <div class="glossary-row"><div class="glossary-term">VS-001</div><div class="glossary-def">Ticket key — a sequential identifier for each project, styled like a real Jira issue key.</div></div>
+        <div class="glossary-row"><div class="glossary-term">Story</div><div class="glossary-def">A discrete, scoped deliverable within an engagement.</div></div>
+        <div class="glossary-row"><div class="glossary-term">Epic</div><div class="glossary-def">A larger engagement spanning several workstreams or modules.</div></div>
+        <div class="glossary-row"><div class="glossary-term">Cert</div><div class="glossary-def">An earned certification — not a delivery item, so it carries no duration.</div></div>
+        <div class="glossary-row"><div class="glossary-term">AI</div><div class="glossary-def">An AI or prompt-engineering-focused initiative.</div></div>
+        <div class="glossary-row"><div class="glossary-term">Done / In Progress / Active</div><div class="glossary-def">Status — delivered and live, currently being delivered, or (for certifications) currently held and applied.</div></div>
+        <div class="glossary-row"><div class="glossary-term">MS</div><div class="glossary-def">Months Spent — an approximate, rounded estimate of hands-on time on that specific workstream, not the full client engagement (which often runs longer alongside other parallel work). These are estimates pending exact figures.</div></div>
+        <div class="glossary-row"><div class="glossary-term">Colour dot</div><div class="glossary-def">Module — blue = D365 Sales, purple = Customer Service, gold = Customer Insights, teal = Power Platform. Grey dots in the Projects list mark a client rather than a module.</div></div>
+        <div class="glossary-row"><div class="glossary-term">⌘K</div><div class="glossary-def">Opens the command palette to jump straight to any ticket by id, title, or tag.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast-stack" id="toastStack"></div>
 
 <script>
@@ -840,11 +946,21 @@
     { id:'power',    name:'Power Platform',    color:'#00c7e6' }
   ];
 
+  var PROJECTS = [
+    { id:'expo-city',  name:'Expo City Dubai' },
+    { id:'fujifilm',   name:'Fujifilm Middle East' },
+    { id:'toly-malta', name:'Toly Malta' },
+    { id:'iocl',       name:'IOCL' },
+    { id:'ippb',       name:'India Post Payments Bank' },
+    { id:'metrolinx',  name:'Metrolinx' },
+    { id:'internal',   name:'Certifications & AI Practice' }
+  ];
+
   var TYPE_ICON = { Story:'📘', Epic:'⚡', Cert:'🎓', AI:'✨' };
 
   var CARDS = [
     {
-      id:'VS-001', column:'sales', type:'Story', status:'Done', points:8,
+      id:'VS-001', column:'sales', type:'Story', status:'Done', months:2, project:'expo-city',
       title:'Expo City Dubai — Full Lease Lifecycle on Property365',
       description:[
         "Implemented Property365 on top of Microsoft Dynamics 365 Sales to manage the complete lead-to-lease lifecycle for Expo City Dubai's commercial and retail leasing portfolio, replacing a manual, spreadsheet-driven process with a single system of record.",
@@ -855,18 +971,18 @@
       tags:['Property365','D365 Sales','DOA Workflows','Document Core Pack','Power Automate']
     },
     {
-      id:'VS-002', column:'sales', type:'Story', status:'Done', points:13,
+      id:'VS-002', column:'sales', type:'Story', status:'Done', months:12, project:'fujifilm',
       title:'Fujifilm Middle East — Opportunity-to-Order with Dual-Write',
       description:[
         "Built the end-to-end opportunity-to-order pipeline in D365 Sales for Fujifilm Middle East as part of Project Katana, including a configured Sales Quotation Lifecycle that standardised how quotes were drafted, revised, and approved before conversion to orders.",
-        "Implemented and monitored Dual-Write between Dynamics 365 Customer Engagement and Finance & Operations across accounts, products, exchange rates, and sales orders — running initial syncs, validating mapping setups, and troubleshooting sync errors such as missing product numbers or unresolved accounts. Maintained backups of the syncing tables and coordinated after-hours deployments to keep F&O production unaffected during CRM-side changes.",
+        "Implemented and monitored Dual-Write between Dynamics 365 Customer Engagement and Finance & Operations across accounts, products, exchange rates, and sales orders — running initial syncs, validating mapping setups, and troubleshooting sync errors such as missing product numbers or unresolved accounts. Maintained backups of the syncing tables and coordinated after-hours deployments to keep F&O production unaffected during CRM-side changes. This meant roughly a year of hands-on exposure to F&O itself from the CE side — not configuring it, but working inside it closely enough to understand how sales, pricing, and order data actually move through the platform.",
         "Configured price push logic from Supply Chain Management into CE so quotes always reflected live SCM pricing, including multi-currency conversion and base sell price logic across Fujifilm's regional entities in the Middle East."
       ],
       outcome:"Eliminated manual re-entry between sales and finance/operations systems, cut quote-to-order errors caused by stale pricing, and gave sales reps accurate, current multi-currency pricing at the point of quoting.",
       tags:['Dual-Write','D365 F&O','Sales Quotation Lifecycle','Multi-Currency','D365 Sales']
     },
     {
-      id:'VS-003', column:'sales', type:'Story', status:'Done', points:5,
+      id:'VS-003', column:'sales', type:'Story', status:'Done', months:1, project:'toly-malta',
       title:'Toly Malta — Lead Qualification & Auto-Distribution',
       description:[
         "Designed lead qualification and disqualification business rules in D365 Sales for Toly Malta — including legal entity defaults and industry sub-segment fields — filtering out low-quality or out-of-territory leads before they ever reached a sales rep's queue.",
@@ -877,7 +993,7 @@
       tags:['D365 Sales','Business Rules','Lead Routing','Security Roles','Embedded Forms']
     },
     {
-      id:'VS-004', column:'sales', type:'Story', status:'Done', points:8,
+      id:'VS-004', column:'sales', type:'Story', status:'Done', months:2, project:'iocl',
       title:'IOCL CARE1 — Custom Workflows for Petrochemical Sales',
       description:[
         "Delivered custom workflows and business rules for Indian Oil Corporation Limited's CARE1 programme, built specifically around petrochemical sales operations rather than a generic D365 Sales process.",
@@ -888,7 +1004,7 @@
       tags:['D365 Sales','Custom Workflows','Business Rules','Petrochemical Domain']
     },
     {
-      id:'VS-005', column:'service', type:'Epic', status:'Done', points:21,
+      id:'VS-005', column:'service', type:'Epic', status:'Done', months:6, project:'ippb',
       title:'India Post Payments Bank — Customer 360 on Finacle',
       description:[
         "Delivered a unified Customer 360 experience in D365 Customer Service for India Post Payments Bank, including hands-on testing of the CF-61 account-opening process synced from CRM into the Finacle core banking platform, across a network of 155,000+ post office touchpoints nationwide.",
@@ -899,7 +1015,7 @@
       tags:['D365 Customer Service','Finacle Integration','Customer 360','CF-61 Onboarding','SIT to Production']
     },
     {
-      id:'VS-006', column:'service', type:'Story', status:'Done', points:5,
+      id:'VS-006', column:'service', type:'Story', status:'Done', months:1, project:'toly-malta',
       title:'Toly Malta — Customer Onboarding & Defect Resolution',
       description:[
         "Built the customer onboarding workflow in D365 Customer Service for Toly Malta, covering intake, verification steps, and handoff to the servicing team.",
@@ -910,7 +1026,7 @@
       tags:['D365 Customer Service','Onboarding Workflow','Defect Resolution','UAT']
     },
     {
-      id:'VS-007', column:'service', type:'Story', status:'In Progress', points:13,
+      id:'VS-007', column:'service', type:'Story', status:'In Progress', months:5, project:'metrolinx',
       title:'Metrolinx PSME — Stakeholder Engagement Platform',
       description:[
         "Delivering the Proactive Stakeholder Management Enablement (PSME) platform on D365 Customer Service for Metrolinx, built around three pillars: planning and calendarising proactive community-engagement activity, delivering consistent stakeholder experiences — canvassing, virtual and community events, construction notices — across projects and regions, and measuring KPIs in real time for the Community Engagement, CPG, and Good Neighbor programs.",
@@ -921,7 +1037,7 @@
       tags:['D365 Customer Service','CI/CD','Government & Public Sector','Backlog Management']
     },
     {
-      id:'VS-008', column:'insights', type:'Story', status:'In Progress', points:13,
+      id:'VS-008', column:'insights', type:'Story', status:'In Progress', months:3, project:'metrolinx',
       title:'Metrolinx DCJP — CDP Personalisation with Uniform Context',
       description:[
         "Contributing to a Customer Data Platform build for Metrolinx using Dynamics 365 Customer Insights – Data, combining Uniform Context signals to enable real-time personalisation across rider-facing channels.",
@@ -932,7 +1048,7 @@
       tags:['Customer Insights - Data','CDP','Uniform Context','Personalisation','Presale']
     },
     {
-      id:'VS-009', column:'insights', type:'Story', status:'Done', points:8,
+      id:'VS-009', column:'insights', type:'Story', status:'Done', months:2, project:'toly-malta',
       title:'Toly Malta — CI Journeys for Marketing Automation',
       description:[
         "Built customer journeys in Dynamics 365 Customer Insights – Journeys for Toly Malta, delivering personalised experiences from unified customer profiles and using behavioural and demographic signals to build segments, track engagement, and tailor outreach.",
@@ -943,7 +1059,7 @@
       tags:['Customer Insights - Journeys','Marketing Automation','Segmentation']
     },
     {
-      id:'VS-010', column:'insights', type:'Story', status:'Done', points:8,
+      id:'VS-010', column:'insights', type:'Story', status:'Done', months:2, project:'ippb',
       title:'IPPB — Loyalty Rule Engine for Points & Ratings',
       description:[
         "Designed and built a loyalty module rule engine for India Post Payments Bank within the Customer Insights ecosystem, calculating customer ratings and loyalty points across a multi-channel banking footprint.",
@@ -953,7 +1069,7 @@
       tags:['Customer Insights','Rule Engine','Loyalty Programme','Multi-Channel Banking']
     },
     {
-      id:'VS-011', column:'power', type:'Cert', status:'Active', points:'Cert',
+      id:'VS-011', column:'power', type:'Cert', status:'Active', months:'Cert', project:'internal',
       title:'Microsoft Copilot Studio — AI-Driven CRM Automation',
       description:[
         "Certified in Microsoft Copilot Studio, covering the design, configuration, and deployment of AI-driven copilots and automation layered on top of the Power Platform and Dynamics 365.",
@@ -963,7 +1079,7 @@
       tags:['Copilot Studio','Power Platform','AI Automation','Certification']
     },
     {
-      id:'VS-012', column:'power', type:'Story', status:'Done', points:5,
+      id:'VS-012', column:'power', type:'Story', status:'Done', months:1, project:'expo-city',
       title:'Power Automate — Lease Documents & DOA Approvals',
       description:[
         "Built Power Automate flows for automated lease document generation and Delegation of Authority approval routing, integrated into the Expo City Dubai Property365 implementation.",
@@ -973,7 +1089,7 @@
       tags:['Power Automate','DOA Workflows','Document Generation','Property365']
     },
     {
-      id:'VS-013', column:'power', type:'AI', status:'In Progress', points:3,
+      id:'VS-013', column:'power', type:'AI', status:'In Progress', months:1, project:'internal',
       title:'AI-Assisted Delivery — Prompt Engineering in Documentation',
       description:[
         "Applying advanced prompt engineering — backed by the EPAM Prompt Engineering Advanced Practitioner and AI-Assisted Engineering Practitioner certifications — to live delivery documentation, solution design docs, and functional specification authoring.",
@@ -989,7 +1105,8 @@
 
   var STORAGE_KEY = 'vs-board-state-v1';
   var RECENT_KEY = 'vs-recent-tickets-v1';
-  var currentFilter = 'all';
+  var currentModuleFilter = 'all';
+  var currentProjectFilter = 'all';
   var currentModalId = null;
   var recentViewed = [];
 
@@ -1001,8 +1118,8 @@
     return status.toLowerCase().replace(/\s+/g,'-');
   }
 
-  function pointsLabel(card){
-    return typeof card.points === 'number' ? (card.points + ' SP') : card.points;
+  function monthsLabel(card){
+    return typeof card.months === 'number' ? (card.months + ' MS') : card.months;
   }
 
   function moduleName(id){
@@ -1092,8 +1209,8 @@
     var title = h('h3', { class:'card-title' }, card.title);
 
     var statusBadge = h('span', { class:'badge badge-status status-' + statusSlug(card.status) }, card.status);
-    var spPill = h('span', { class:'sp-pill' }, pointsLabel(card));
-    var footerLeft = h('div', { class:'card-footer-left' }, statusBadge, spPill);
+    var msPill = h('span', { class:'ms-pill' }, monthsLabel(card));
+    var footerLeft = h('div', { class:'card-footer-left' }, statusBadge, msPill);
     var avatar = h('div', { class:'avatar', title:'Vishal Singh' }, 'VS');
     var footer = h('div', { class:'card-footer' }, footerLeft, avatar);
 
@@ -1137,7 +1254,7 @@
       var card = CARDS.filter(function(c){ return c.id === id; })[0];
       if(card && card.column !== columnId){
         card.column = columnId;
-        renderBoard(currentFilter);
+        renderBoard();
         persistBoardState();
         showToast('Moved ' + card.id + ' → ' + moduleName(columnId));
         var newEl = document.querySelector('.card[data-id="' + card.id + '"]');
@@ -1167,17 +1284,17 @@
     });
   }
 
-  function renderBoard(filter){
-    currentFilter = filter;
-
+  function renderBoard(){
     COLUMNS.forEach(function(col){
       var columnEl = document.querySelector('.column[data-column="' + col.id + '"]');
-      var visible = filter === 'all' || filter === col.id;
+      var visible = currentModuleFilter === 'all' || currentModuleFilter === col.id;
       columnEl.style.display = visible ? '' : 'none';
 
       var body = columnEl.querySelector('.column-body');
       body.innerHTML = '';
-      var cardsInCol = CARDS.filter(function(c){ return c.column === col.id; });
+      var cardsInCol = CARDS.filter(function(c){
+        return c.column === col.id && (currentProjectFilter === 'all' || c.project === currentProjectFilter);
+      });
       if(cardsInCol.length === 0){
         body.appendChild(h('div', { class:'empty-state' },
           h('div', { class:'empty-icon' }, '🗂️'),
@@ -1192,27 +1309,60 @@
   }
 
   function updateCounts(){
-    document.getElementById('count-all').textContent = CARDS.length;
+    document.getElementById('count-all').textContent = CARDS.filter(function(c){
+      return currentProjectFilter === 'all' || c.project === currentProjectFilter;
+    }).length;
     COLUMNS.forEach(function(col){
-      var n = CARDS.filter(function(c){ return c.column === col.id; }).length;
+      var n = CARDS.filter(function(c){
+        return c.column === col.id && (currentProjectFilter === 'all' || c.project === currentProjectFilter);
+      }).length;
       var sidebarCount = document.getElementById('count-' + col.id);
       if(sidebarCount) sidebarCount.textContent = n;
       var colCount = document.getElementById('colcount-' + col.id);
       if(colCount) colCount.textContent = n;
     });
+
+    var pAllEl = document.getElementById('pcount-all');
+    if(pAllEl){
+      pAllEl.textContent = CARDS.filter(function(c){
+        return currentModuleFilter === 'all' || c.column === currentModuleFilter;
+      }).length;
+    }
+    PROJECTS.forEach(function(p){
+      var n = CARDS.filter(function(c){
+        return c.project === p.id && (currentModuleFilter === 'all' || c.column === currentModuleFilter);
+      }).length;
+      var el = document.getElementById('pcount-' + p.id);
+      if(el) el.textContent = n;
+    });
   }
 
-  function setActiveFilter(filter){
+  function setModuleFilter(filter){
+    currentModuleFilter = filter;
     document.querySelectorAll('[data-filter]').forEach(function(btn){
       btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
     });
-    renderBoard(filter);
+    renderBoard();
+    if(isMobile()) closeSidebar();
+  }
+
+  function setProjectFilter(filter){
+    currentProjectFilter = filter;
+    document.querySelectorAll('[data-project-filter]').forEach(function(btn){
+      btn.classList.toggle('active', btn.getAttribute('data-project-filter') === filter);
+    });
+    renderBoard();
     if(isMobile()) closeSidebar();
   }
 
   document.querySelectorAll('[data-filter]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      setActiveFilter(btn.getAttribute('data-filter'));
+      setModuleFilter(btn.getAttribute('data-filter'));
+    });
+  });
+  document.querySelectorAll('[data-project-filter]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setProjectFilter(btn.getAttribute('data-project-filter'));
     });
   });
 
@@ -1234,7 +1384,8 @@
   document.getElementById('resetBtn').addEventListener('click', function(){
     CARDS.forEach(function(c){ c.column = INITIAL_COLUMNS[c.id]; });
     try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
-    setActiveFilter('all');
+    setModuleFilter('all');
+    setProjectFilter('all');
     showToast('Board reset to original layout');
   });
 
@@ -1306,7 +1457,7 @@
     metaModule.appendChild(h('span', { class:'mod-dot ' + card.column }));
     metaModule.appendChild(document.createTextNode(moduleName(card.column)));
 
-    document.getElementById('metaPoints').textContent = pointsLabel(card);
+    document.getElementById('metaMonths').textContent = monthsLabel(card);
 
     var subject = encodeURIComponent("Let's talk about " + card.id + ' — ' + card.title);
     var body = encodeURIComponent("Hi Vishal,\n\nI came across the " + card.title + " project on your portfolio board and would like to discuss a potential opportunity.\n\n");
@@ -1357,7 +1508,7 @@
     if(!card) return;
     var lines = [];
     lines.push(card.id + ' — ' + card.title);
-    lines.push('Status: ' + card.status + ' · Type: ' + card.type + ' · Module: ' + moduleName(card.column) + ' · ' + pointsLabel(card));
+    lines.push('Status: ' + card.status + ' · Type: ' + card.type + ' · Module: ' + moduleName(card.column) + ' · ' + monthsLabel(card));
     lines.push('');
     lines.push('Description:');
     card.description.forEach(function(p){ lines.push(p); });
@@ -1401,6 +1552,8 @@
       for(var i = 0; i < c.tags.length; i++){
         if(c.tags[i].toLowerCase().indexOf(q) > -1) return true;
       }
+      var proj = PROJECTS.filter(function(p){ return p.id === c.project; })[0];
+      if(proj && proj.name.toLowerCase().indexOf(q) > -1) return true;
       return false;
     });
     paletteActiveIndex = 0;
@@ -1462,12 +1615,26 @@
     }
   });
 
+  /* ---------- Glossary ---------- */
+  var glossaryOverlay = document.getElementById('glossaryOverlay');
+  function openGlossary(){ glossaryOverlay.classList.add('open'); }
+  function closeGlossary(){ glossaryOverlay.classList.remove('open'); }
+  document.getElementById('glossaryToggle').addEventListener('click', openGlossary);
+  document.getElementById('glossaryClose').addEventListener('click', closeGlossary);
+  glossaryOverlay.addEventListener('click', function(e){
+    if(e.target === glossaryOverlay) closeGlossary();
+  });
+
   /* ---------- Global keyboard shortcuts ---------- */
   document.addEventListener('keydown', function(e){
     var mod = e.metaKey || e.ctrlKey;
     if(mod && e.key.toLowerCase() === 'k'){
       e.preventDefault();
       openPalette();
+      return;
+    }
+    if(glossaryOverlay.classList.contains('open')){
+      if(e.key === 'Escape') closeGlossary();
       return;
     }
     if(paletteOverlay.classList.contains('open')) return;
@@ -1552,7 +1719,7 @@
   window.addEventListener('resize', function(){
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function(){
-      renderBoard(currentFilter);
+      renderBoard();
       if(!isMobile()) closeSidebar();
     }, 180);
   });
@@ -1560,7 +1727,7 @@
   /* ---------- Init ---------- */
   loadBoardState();
   buildBoardSkeleton();
-  renderBoard('all');
+  renderBoard();
   initSprintBar();
   initStatsObserver();
   loadRecent();
