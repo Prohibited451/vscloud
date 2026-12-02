@@ -914,7 +914,7 @@
         <div class="sidebar-heading">Snapshot</div>
         <div class="stats-grid">
           <div class="stat"><span class="stat-value" data-target="9" data-suffix="+">0</span><span class="stat-label">Years experience</span></div>
-          <div class="stat"><span class="stat-value" data-target="13" data-suffix="">0</span><span class="stat-label">Projects delivered</span></div>
+          <div class="stat"><span class="stat-value" data-target="14" data-suffix="">0</span><span class="stat-label">Projects delivered</span></div>
           <div class="stat"><span class="stat-value" data-target="6" data-suffix="">0</span><span class="stat-label">Client engagements</span></div>
           <div class="stat"><span class="stat-value" data-target="4" data-suffix="">0</span><span class="stat-label">Certifications</span></div>
         </div>
@@ -1243,7 +1243,8 @@
       description:[
         "Contributing to a Customer Data Platform build for Metrolinx using Dynamics 365 Customer Insights – Data, combining Uniform Context signals to enable real-time personalisation across rider-facing channels.",
         "Involved from the presale stage, helping shape the CDP architecture and solution approach during proposal and estimation before the engagement was won.",
-        "Working on the data modelling layer that unifies rider signals into a single customer profile, feeding downstream personalisation and communication use cases."
+        "Working on the data modelling layer that unifies rider signals into a single customer profile, feeding downstream personalisation and communication use cases.",
+        "Now past modelling and into environment build-out — standing up data sources, unification, and a repeatable path for promoting the same CDP objects consistently from one environment to the next."
       ],
       outcome:"Building the data foundation for real-time, cross-channel personalisation for one of Canada's largest transit agencies, with early architecture decisions shaped during presale now paying off in delivery.",
       tags:['Customer Insights - Data','CDP','Uniform Context','Personalisation','Presale']
@@ -1270,6 +1271,17 @@
       tags:['Customer Insights','Rule Engine','Loyalty Programme','Multi-Channel Banking']
     },
     {
+      id:'VS-014', column:'insights', type:'Story', status:'In Progress', months:2, project:'metrolinx',
+      title:'Metrolinx DCJP — Config-Driven CDP Deployment Automation',
+      description:[
+        "Built a configuration-driven deployment tool for Dynamics 365 Customer Insights – Data that rebuilds a full set of relationships, measures, and segments in any environment from one config file per environment, replacing the manual re-creation of the same objects through the UI every time a change moves between environments.",
+        "Designed it to fail safely rather than quietly: a dry run is the default and issues no calls at all, production requires an explicit confirmation flag and refuses deletion outright, a successful HTTP status only counts as success once the response itself has been checked, and each stage stops before the next one on any failure. Objects that can only be built by hand are listed in the run summary instead of being silently skipped, and credentials never reach the logs.",
+        "Paired it with a synthetic data generator that stands up a disposable trial environment holding data of the same shape as the real thing — entirely fabricated records, reproducible from a fixed seed — so the whole deployment path can be rehearsed end to end without customer data ever leaving its own environment."
+      ],
+      outcome:"Turns an error-prone manual rebuild into a repeatable deployment that can be rehearsed in full before it touches a real environment, and promotes the same objects unchanged from development through to production.",
+      tags:['Customer Insights - Data','Deployment Automation','Synthetic Data','CDP','Python']
+    },
+    {
       id:'VS-011', column:'power', type:'Cert', status:'Active', months:'Cert', project:'internal',
       title:'Microsoft Copilot Studio — AI-Driven CRM Automation',
       description:[
@@ -1291,13 +1303,14 @@
     },
     {
       id:'VS-013', column:'power', type:'AI', status:'In Progress', months:1, project:'internal',
-      title:'AI-Assisted Delivery — Prompt Engineering in Documentation',
+      title:'AI-Assisted Delivery — From Documentation to Shipped Tooling',
       description:[
-        "Applying advanced prompt engineering — backed by the EPAM Prompt Engineering Advanced Practitioner and AI-Assisted Engineering Practitioner certifications — to live delivery documentation, solution design docs, and functional specification authoring.",
-        "Building reusable prompt patterns for common documentation tasks so authoring time drops while consistency across documents improves, rather than treating each document as a one-off writing exercise."
+        "Applying advanced prompt engineering — backed by the EPAM Prompt Engineering Advanced Practitioner and AI-Assisted Engineering Practitioner certifications — to live delivery documentation, solution design docs, and functional specification authoring, with reusable prompt patterns for common tasks so authoring time drops while consistency across documents improves.",
+        "Extended the same approach from documents to delivered software: driving an AI coding agent through the build of a configuration-driven CDP deployment tool — specification, implementation, an offline test suite, and the operational runbooks — reviewing each step rather than accepting it, and catching the defects that mattered before they reached an environment.",
+        "What makes it work is refusing to let the agent guess. Values that could not be verified were left unset and the tooling made to fail loudly rather than proceed on an assumption, and environment-specific details were read from the source of truth instead of recalled. Supervision is the skill; the speed is a by-product."
       ],
-      outcome:"Ongoing — using AI-assisted workflows to speed up delivery documentation without sacrificing quality or consistency across engagements.",
-      tags:['Prompt Engineering','AI-Assisted Engineering','Documentation Automation']
+      outcome:"Ongoing — AI-assisted workflows now cover both delivery documentation and the tooling itself, with the pace coming from automation and the accuracy coming from verifying every assumption the agent makes.",
+      tags:['Prompt Engineering','AI-Assisted Engineering','Agentic Workflows','Documentation Automation','Test-Driven Delivery']
     }
   ];
 
