@@ -1278,7 +1278,7 @@
         "Designed it to fail safely rather than quietly: a dry run is the default and issues no calls at all, production requires an explicit confirmation flag and refuses deletion outright, a successful HTTP status only counts as success once the response itself has been checked, and each stage stops before the next one on any failure. Objects that can only be built by hand are listed in the run summary instead of being silently skipped, and credentials never reach the logs.",
         "Paired it with a synthetic data generator that stands up a disposable trial environment holding data of the same shape as the real thing — entirely fabricated records, reproducible from a fixed seed — so the whole deployment path can be rehearsed end to end without customer data ever leaving its own environment."
       ],
-      outcome:"Turns an error-prone manual rebuild into a repeatable deployment that can be rehearsed in full before it touches a real environment, and promotes the same objects unchanged from development through to production.",
+      outcome:"Replacing manual UI re-creation with a single promotion path from development through to production, rehearsed end to end against synthetic data before it touches a real environment — harness, offline test suite and disposable trial environment now in place, with the approved object definitions the remaining input.",
       tags:['Customer Insights - Data','Deployment Automation','Synthetic Data','CDP','Python']
     },
     {
