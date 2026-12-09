@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Vishal Singh — D365 CE Consultant | Delivery Board</title>
 <meta name="description" content="Vishal Singh, Microsoft Dynamics 365 CE Consultant — portfolio presented as an interactive delivery board." />
+<link rel="canonical" href="https://vscloud.in/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://vscloud.in/" />
+<meta property="og:title" content="Vishal Singh — D365 CE Consultant | Delivery Board" />
+<meta property="og:description" content="Vishal Singh, Microsoft Dynamics 365 CE Consultant — portfolio presented as an interactive delivery board." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Vishal Singh — D365 CE Consultant | Delivery Board" />
+<meta name="twitter:description" content="Vishal Singh, Microsoft Dynamics 365 CE Consultant — portfolio presented as an interactive delivery board." />
 <script>
 (function(){
   try{
@@ -914,7 +922,7 @@
         <div class="sidebar-heading">Snapshot</div>
         <div class="stats-grid">
           <div class="stat"><span class="stat-value" data-target="9" data-suffix="+">0</span><span class="stat-label">Years experience</span></div>
-          <div class="stat"><span class="stat-value" data-target="14" data-suffix="">0</span><span class="stat-label">Projects delivered</span></div>
+          <div class="stat"><span class="stat-value" id="statDelivered" data-target="9" data-suffix="">0</span><span class="stat-label">Projects delivered</span></div>
           <div class="stat"><span class="stat-value" data-target="6" data-suffix="">0</span><span class="stat-label">Client engagements</span></div>
           <div class="stat"><span class="stat-value" data-target="4" data-suffix="">0</span><span class="stat-label">Certifications</span></div>
         </div>
@@ -961,7 +969,7 @@
             <span class="career-dot"></span>
             <div>
               <div class="career-role">Senior Functional Engineer · EPAM Systems</div>
-              <div class="career-meta">Jul 2024 – Present</div>
+              <div class="career-meta">Jul 2025 – Present</div>
             </div>
           </li>
           <li class="career-item">
@@ -1909,6 +1917,15 @@
     }
     requestAnimationFrame(step);
   }
+
+  /* The delivered count comes from the board itself (same rule as the sprint bar),
+     so adding a card can never make it disagree with "N of M delivered" again. */
+  (function syncDeliveredStat(){
+    var el = document.getElementById('statDelivered');
+    if(!el) return;
+    var done = CARDS.filter(function(c){ return c.status === 'Done'; }).length;
+    el.setAttribute('data-target', String(done));
+  })();
 
   function initStatsObserver(){
     var stats = document.querySelectorAll('.stat-value');
