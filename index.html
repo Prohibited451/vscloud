@@ -608,6 +608,63 @@
   }
   .resume-btn:hover{background:var(--blue);color:#fff;transform:translateY(-1px);}
 
+  /* ---------- Guided tour ----------
+     Started only by the visitor (Tour button or a ?tour link). Nothing opens
+     or takes focus on page load; first-time visitors just see a dot. */
+  .tour-btn{
+    position:relative;display:flex;align-items:center;gap:5px;height:32px;padding:0 10px;
+    border-radius:6px;border:1px solid var(--border);background:none;
+    color:var(--text-mid);font-size:12px;font-weight:600;font-family:var(--font-body);white-space:nowrap;
+  }
+  .tour-btn:hover{background:var(--hover-bg);color:var(--text-hi);}
+  .tour-dot{
+    position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;
+    background:var(--sales);box-shadow:0 0 0 2px var(--topbar-bg);display:none;
+  }
+  .tour-btn.is-new .tour-dot{display:block;}
+  .tour-scrim{position:fixed;inset:0;z-index:1350;display:none;background:transparent;}
+  .tour-ring{
+    position:fixed;z-index:1360;display:none;pointer-events:none;border-radius:10px;
+    box-shadow:0 0 0 2px var(--sales),0 0 0 9999px rgba(9,14,20,0.62);
+    transition:top .25s ease,left .25s ease,width .25s ease,height .25s ease;
+  }
+  .tour-open .tour-scrim,.tour-open .tour-ring{display:block;}
+  .tour-pop{
+    position:fixed;inset:auto;margin:0;z-index:1400;
+    width:340px;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:auto;
+    padding:18px 18px 14px;border:1px solid var(--card-border);border-radius:12px;
+    background:var(--card-bg);color:var(--card-text);
+    box-shadow:0 18px 48px rgba(9,14,20,0.35);font-family:var(--font-body);
+  }
+  .tour-pop::backdrop{background:transparent;}
+  /* No Popover API: the element is then an ordinary fixed box, shown by class. */
+  @supports not selector(:popover-open){
+    .tour-pop:not(.is-open){display:none;}
+  }
+  .tour-step{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:0 0 6px;}
+  .tour-title{font-family:var(--font-head);font-size:17px;font-weight:700;line-height:1.3;margin:0 0 8px;color:var(--card-text);}
+  .tour-title:focus{outline:none;}
+  .tour-body{font-size:13.5px;line-height:1.6;color:var(--card-text-soft);margin:0 0 16px;}
+  .tour-actions{display:flex;align-items:center;gap:8px;}
+  .tour-skip{margin-right:auto;background:none;border:none;padding:6px 2px;font-size:12.5px;font-weight:600;color:var(--card-text-soft);}
+  .tour-skip:hover{color:var(--card-text);text-decoration:underline;}
+  .tour-back,.tour-next{border-radius:6px;padding:7px 14px;font-size:13px;font-weight:600;font-family:var(--font-body);}
+  .tour-back{background:none;border:1px solid var(--card-border);color:var(--card-text);}
+  .tour-back:hover{background:#f1f2f4;}
+  .tour-next{background:var(--blue);border:1px solid var(--blue);color:#fff;}
+  .tour-next:hover{filter:brightness(1.08);}
+  .tour-pop :focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+  @media (max-width:640px){
+    .tour-label{display:none;}
+    .tour-btn{padding:0 8px;border:none;}
+    /* Compact enough to sit beside a full card under the phone toolbar. */
+    .tour-pop{padding:14px 14px 10px;}
+    .tour-step{margin-bottom:4px;}
+    .tour-title{font-size:16px;line-height:1.25;margin-bottom:6px;}
+    .tour-body{font-size:13px;line-height:1.5;margin-bottom:10px;}
+  }
+
   /* ---------- Responsive ---------- */
   @media (max-width:1100px){
     .recent-trail{display:none !important;}
@@ -865,6 +922,7 @@
     <div class="topbar-right">
       <div class="opportunity-pill"><span class="pulse-dot"></span>Open to opportunities</div>
       <a class="resume-btn" id="resumeDownload" href="Vishal-Singh-D365-CE-Resume.pdf" download="Vishal-Singh-D365-CE-Resume.pdf" aria-label="Download resume">⬇<span class="resume-label"> Résumé</span></a>
+      <button class="tour-btn" id="tourToggle" type="button" aria-label="Take a quick tour of this page" title="Quick tour"><span aria-hidden="true">🧭</span><span class="tour-label">Tour</span><span class="tour-dot" id="tourDot" aria-hidden="true"></span></button>
       <button class="topbar-icon-btn" id="glossaryToggle" aria-label="Open glossary" title="Glossary">❔</button>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
       <a class="topbar-icon-btn" href="mailto:vishal451@live.com" title="Email Vishal" aria-label="Email Vishal">✉</a>
@@ -1143,6 +1201,20 @@
 </div>
 
 <div class="toast-stack" id="toastStack"></div>
+
+<div class="tour-scrim" id="tourScrim" aria-hidden="true"></div>
+<div class="tour-ring" id="tourRing" aria-hidden="true"></div>
+<div class="tour-pop" id="tourPop" popover="manual" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourBody">
+  <p class="tour-step" id="tourStep"></p>
+  <h2 class="tour-title" id="tourTitle" tabindex="-1"></h2>
+  <p class="tour-body" id="tourBody"></p>
+  <div class="tour-actions">
+    <button type="button" class="tour-skip" id="tourSkip">Skip tour</button>
+    <button type="button" class="tour-back" id="tourBack">Back</button>
+    <button type="button" class="tour-next" id="tourNext">Next</button>
+  </div>
+</div>
+<div class="sr-only" id="tourLive" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -2211,6 +2283,168 @@
     btn.addEventListener('click', function(){ setView(btn.getAttribute('data-view')); });
   });
 
+  /* ---------- Guided tour ---------- */
+  var tour = (function(){
+    var KEY = 'vs-tour-seen';
+    var pop = document.getElementById('tourPop');
+    var ring = document.getElementById('tourRing');
+    var app = document.querySelector('.app');
+    var trigger = document.getElementById('tourToggle');
+    var el = {
+      step: document.getElementById('tourStep'), title: document.getElementById('tourTitle'),
+      body: document.getElementById('tourBody'), back: document.getElementById('tourBack'),
+      next: document.getElementById('tourNext'), skip: document.getElementById('tourSkip'),
+      live: document.getElementById('tourLive')
+    };
+    var hasPopover = Object.prototype.hasOwnProperty.call(HTMLElement.prototype, 'popover');
+    var finePointer = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Each step lists candidate targets; the first one actually on screen wins,
+       so the same tour works with the desktop sidebar and the mobile menu. */
+    var STEPS = [
+      { targets:['#board .card', '#board'],
+        title:'Each card is a piece of delivered work',
+        body:'Every card on the board is one engagement or workstream, written up like a delivery ticket. Open any card for the problem, what I did and the outcome.' },
+      { targets:['#swimlanes'],
+        title:'Filter by module or client',
+        body:'The tabs above the board narrow it to one Dynamics 365 module. The Projects row beneath them narrows it to a single client, such as Metrolinx or Fujifilm.' },
+      { targets:['.sidebar-nav', '#mobileMenuBtn'],
+        title:'Three ways to read it',
+        body:function(t){
+          var views = 'Board shows the work by module, Summary gives the headline numbers, and Timeline walks through the career in order.';
+          return t && t.id === 'mobileMenuBtn' ? 'The menu button opens the sidebar with three views. ' + views : 'The sidebar switches between three views. ' + views;
+        } },
+      { targets:['#resumeDownload'],
+        title:'Take it with you',
+        body:function(){
+          return 'The Résumé button in the top bar downloads the full résumé as a PDF.' +
+            (finePointer ? ' Looking for something specific? Press Ctrl K (⌘K on a Mac) to jump to any ticket by name or technology.' : ' The email button beside it gets in touch directly.');
+        } }
+    ];
+
+    var i = 0, open = false, target = null;
+
+    function visible(node){
+      if(!node) return false;
+      var r = node.getBoundingClientRect();
+      /* Size alone is not enough: the mobile sidebar keeps its size while parked off-canvas. */
+      return r.width > 0 && r.height > 0 && getComputedStyle(node).visibility !== 'hidden' &&
+        r.right > 0 && r.bottom > 0 && r.left < window.innerWidth && r.top < window.innerHeight;
+    }
+    function pick(step){
+      for(var k = 0; k < step.targets.length; k++){
+        var n = document.querySelector(step.targets[k]);
+        if(visible(n)) return n;
+      }
+      return null;
+    }
+
+    function place(){
+      if(!open) return;
+      var pad = 6, gap = 12, m = 12;
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var pw = pop.offsetWidth, ph = pop.offsetHeight;
+      if(!target){
+        ring.style.cssText = 'top:50%;left:50%;width:0;height:0;';
+        pop.style.left = Math.max(m, (vw - pw) / 2) + 'px';
+        pop.style.top = Math.max(m, (vh - ph) / 2) + 'px';
+        return;
+      }
+      var r = target.getBoundingClientRect();
+      /* Clip the highlight to the viewport so a tall target still reads as a frame. */
+      var top = Math.max(r.top - pad, 4), left = Math.max(r.left - pad, 4);
+      var bottom = Math.min(r.bottom + pad, vh - 4), right = Math.min(r.right + pad, vw - 4);
+      ring.style.top = top + 'px'; ring.style.left = left + 'px';
+      ring.style.width = Math.max(0, right - left) + 'px'; ring.style.height = Math.max(0, bottom - top) + 'px';
+
+      /* Below, then above, then beside, then pinned to the bottom edge. */
+      var x, y;
+      if(bottom + gap + ph <= vh - m){ y = bottom + gap; x = left; }
+      else if(top - gap - ph >= m){ y = top - gap - ph; x = left; }
+      else if(right + gap + pw <= vw - m){ x = right + gap; y = top; }
+      else if(left - gap - pw >= m){ x = left - gap - pw; y = top; }
+      else { x = (vw - pw) / 2; y = vh - ph - m; }
+      pop.style.left = Math.min(Math.max(m, x), vw - pw - m) + 'px';
+      pop.style.top = Math.min(Math.max(m, y), vh - ph - m) + 'px';
+    }
+
+    function render(){
+      var step = STEPS[i];
+      target = pick(step);
+      if(target && target.scrollIntoView){
+        target.scrollIntoView({ block:'nearest', inline:'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      }
+      var body = typeof step.body === 'function' ? step.body(target) : step.body;
+      el.step.textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length;
+      el.title.textContent = step.title;
+      el.body.textContent = body;
+      el.back.hidden = i === 0;
+      el.next.textContent = i === STEPS.length - 1 ? 'Finish' : 'Next';
+      el.live.textContent = 'Step ' + (i + 1) + ' of ' + STEPS.length + '. ' + step.title + '. ' + body;
+      place();
+      /* Smooth scrolling moves the target after it was measured: measure again once it settles. */
+      if(!reduce) setTimeout(place, 380);
+      el.title.focus();
+    }
+
+    function start(){
+      if(open) return;
+      if(isMobile()) closeSidebar();
+      setView('board');
+      open = true; i = 0;
+      document.body.classList.add('tour-open');
+      app.inert = true;
+      if(hasPopover) pop.showPopover(); else pop.classList.add('is-open');
+      markSeen();
+      render();
+    }
+
+    function end(){
+      if(!open) return;
+      open = false; target = null;
+      document.body.classList.remove('tour-open');
+      app.inert = false;
+      if(hasPopover){ try{ pop.hidePopover(); }catch(e){} } else pop.classList.remove('is-open');
+      el.live.textContent = '';
+      trigger.focus();
+    }
+
+    function go(d){
+      var n = i + d;
+      if(n < 0) return;
+      if(n >= STEPS.length){ end(); return; }
+      i = n; render();
+    }
+
+    function markSeen(){
+      trigger.classList.remove('is-new');
+      try{ localStorage.setItem(KEY, '1'); }catch(e){}
+    }
+
+    el.next.addEventListener('click', function(){ go(1); });
+    el.back.addEventListener('click', function(){ go(-1); });
+    el.skip.addEventListener('click', end);
+    trigger.addEventListener('click', start);
+
+    /* While the tour runs it owns the keyboard: Esc ends it, arrows step through,
+       and the page's own shortcuts (Ctrl/⌘K, modal arrows) stay quiet underneath. */
+    window.addEventListener('keydown', function(e){
+      if(!open) return;
+      if(e.key === 'Escape'){ e.preventDefault(); end(); }
+      else if(e.key === 'ArrowRight'){ e.preventDefault(); go(1); }
+      else if(e.key === 'ArrowLeft'){ e.preventDefault(); go(-1); }
+      else if(e.key === 'Tab' || e.key === 'Enter' || e.key === ' '){ /* let buttons work */ }
+      e.stopPropagation();
+    }, true);
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+
+    try{ if(!localStorage.getItem(KEY)) trigger.classList.add('is-new'); }catch(e){}
+
+    return { start:start, end:end };
+  })();
+
   /* ---------- Init ---------- */
   loadBoardState();
   buildBoardSkeleton();
@@ -2224,6 +2458,8 @@
   var initialHash = decodeURIComponent(location.hash.replace('#', ''));
   if(initialHash && CARDS.some(function(c){ return c.id === initialHash; })){
     openModal(initialHash);
+  } else if(/(^|[?&])tour(=|&|$)/.test(location.search.slice(1))){
+    tour.start();
   }
 
 })();
