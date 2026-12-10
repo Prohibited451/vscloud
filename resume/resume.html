@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vishal Pratap Singh — Dynamics 365 CE Consultant</title>
+<!--
+  Source of Vishal-Singh-D365-CE-Resume.pdf.
+  Edit this file, then run:  python3 resume/build-resume.py
+  That renders the PDF and rebuilds the standalone portfolio, which inlines it.
+-->
+<style>
+  @page{size:A4;margin:12mm 14mm 12mm 14mm;}
+  *{box-sizing:border-box;}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{margin:0;font-family:Carlito,Calibri,sans-serif;font-size:10.1pt;line-height:1.3;color:#1f2933;}
+  a{color:inherit;text-decoration:none;}
+
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+    padding-bottom:10px;border-bottom:2px solid #0c66e4;margin-bottom:12px;}
+  h1{margin:0;font-size:23pt;line-height:1.1;font-weight:700;letter-spacing:-0.02em;color:#0b1f33;}
+  .role{margin-top:3px;font-size:11.5pt;font-weight:700;color:#0c66e4;}
+  .contact{text-align:right;font-size:9.6pt;line-height:1.55;color:#44546f;}
+
+  h2{margin:12px 0 5px;font-size:9.4pt;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#0c66e4;
+    break-after:avoid;}
+  p{margin:0 0 6px;}
+  ul{margin:3px 0 0;padding-left:15px;}
+  li{margin:0 0 1.5px;}
+  li::marker{color:#8c9bab;}
+
+  .job{margin-top:8px;}
+  .job-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;break-after:avoid;}
+  .job-title{font-size:11.3pt;font-weight:700;color:#0b1f33;}
+  .job-co{font-weight:400;color:#44546f;}
+  .dates{font-size:9.6pt;font-weight:700;color:#44546f;white-space:nowrap;}
+
+  .project{margin:7px 0 0 0;padding-left:10px;border-left:2px solid #dcdfe4;}
+  .project h3{margin:0 0 2px;font-size:10.5pt;font-weight:700;color:#172b4d;break-after:avoid;}
+  .project .client{font-weight:400;color:#44546f;}
+  .project .context{color:#44546f;font-size:10pt;}
+  .status{display:inline-block;margin-left:5px;padding:0 5px;border-radius:3px;font-size:8pt;font-weight:700;
+    letter-spacing:.04em;text-transform:uppercase;vertical-align:1px;background:#e9f2ff;color:#0c66e4;}
+
+  .certs{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;}
+  .cert-name{font-weight:700;color:#172b4d;}
+  .cert-meta{font-size:9.4pt;color:#6b778c;}
+
+  .skills dt{font-weight:700;color:#172b4d;display:inline;}
+  .skills dd{display:inline;margin:0;}
+  .skills div{margin-bottom:4px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Vishal Pratap Singh</h1>
+    <div class="role">Microsoft Dynamics 365 CE Consultant · Senior Functional Engineer</div>
+  </div>
+  <div class="contact">
+    <a href="mailto:vishal451@live.com">vishal451@live.com</a><br>
+    +91 99719 88396<br>
+    Noida, India · <a href="https://vscloud.in">vscloud.in</a>
+  </div>
+</header>
+
+<h2>Professional summary</h2>
+<p>Over 9 years in Microsoft technologies: 6+ years delivering Microsoft Dynamics 365 CRM solutions across Sales, Customer Service and Customer Insights, after 3+ years as a SharePoint developer. I take engagements from presale and discovery through configuration, integration, testing and go-live, and I am currently building a Customer Data Platform on Dynamics 365 Customer Insights – Data for Metrolinx. Experienced with CI/CD deployments, system upgrades and production support. Microsoft Certified: Dynamics 365 Customer Experience Analyst Associate, certified in Copilot Studio, and certified by EPAM in AI-assisted engineering and advanced prompt engineering, which I apply to both delivery documentation and delivery tooling.</p>
+
+<h2>Certifications</h2>
+<div class="certs">
+  <div><div class="cert-name">Microsoft Certified: Dynamics 365 Customer Experience Analyst Associate</div><div class="cert-meta">Microsoft · Jul 2026 · Credential ID DF78CD-DFEBU5</div></div>
+  <div><div class="cert-name">Microsoft Copilot Studio</div><div class="cert-meta">Microsoft</div></div>
+  <div><div class="cert-name">AI-Assisted Engineering Practitioner</div><div class="cert-meta">EPAM Systems</div></div>
+  <div><div class="cert-name">Prompt Engineering Advanced Practitioner</div><div class="cert-meta">EPAM Systems</div></div>
+</div>
+
+<h2>Professional experience</h2>
+
+<div class="job">
+  <div class="job-head"><div class="job-title">Senior Functional Engineer <span class="job-co">· EPAM Systems Pvt Ltd</span></div><div class="dates">Jul 2025 – Present</div></div>
+
+  <div class="project">
+    <h3>Metrolinx DCJP — Customer Data Platform <span class="client">· Metrolinx, Canada</span><span class="status">In progress</span></h3>
+    <p class="context">A Customer Data Platform on Dynamics 365 Customer Insights – Data that unifies rider signals, using Uniform Context, to drive real-time, cross-channel personalisation for one of Canada's largest transit agencies.</p>
+    <ul>
+      <li>Involved from the presale stage, helping shape the CDP architecture and solution approach during proposal and estimation before the engagement was won.</li>
+      <li>Working on the data modelling layer that unifies rider signals into a single customer profile for downstream personalisation and communication use cases.</li>
+      <li>Standing up environments: data sources from Azure Data Lake Storage, unification and match rules, and a repeatable path for promoting the same CDP objects from development to production.</li>
+      <li>Building a configuration-driven deployment tool in Python that recreates relationships, measures and segments in any environment from one config file per environment, replacing manual re-creation through the UI. Safe by default: dry run unless told otherwise, production gated behind explicit confirmation, and responses validated rather than trusting status codes. Backed by an offline test suite of 160+ tests and a synthetic-data trial environment, so the full deployment is rehearsed without customer data.</li>
+    </ul>
+  </div>
+
+  <div class="project">
+    <h3>Metrolinx PSME — Proactive Stakeholder Management Enablement <span class="client">· Metrolinx, Canada</span></h3>
+    <p class="context">A Dynamics 365 Customer Service platform helping Community Engagement plan, deliver and measure engagement activity around capital projects. <strong>Plan:</strong> calendarise and track proactive engagement activities. <strong>Deliver:</strong> consistent experiences such as canvassing, virtual and community events, stakeholder meetings and construction notices across projects, regions and teams. <strong>Measure:</strong> real-time KPIs for Community Engagement, CPG and the Good Neighbor program.</p>
+    <ul>
+      <li>Participated in discovery workshops to identify client pain points and gather detailed requirements.</li>
+      <li>Analysed client needs to define feasible features in backlog and user story grooming sessions with stakeholders.</li>
+      <li>Planned and organised the sprint backlog to optimise development processes and efficiency.</li>
+      <li>Designed and planned a security model matrix to ensure robust system security.</li>
+      <li>Deployed CI/CD pipelines to streamline application delivery and updates.</li>
+      <li>Facilitated communication between business analysts and technical teams to ensure seamless delivery.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="job">
+  <div class="job-head"><div class="job-title">CRM Consultant <span class="job-co">· BizBrolly Solutions Pvt Ltd</span></div><div class="dates">Jul 2024 – Jun 2025</div></div>
+
+  <div class="project">
+    <h3>Project Katana — CRM and Finance &amp; Operations integration <span class="client">· Fujifilm Middle East, Dubai</span></h3>
+    <p class="context">A unified CRM integrated with ERP and other business tools to centralise, automate and standardise stakeholder interactions, sales processes and service workflows across FFME, aligned with Fujifilm's DX Vision and creating a single source of truth across CRM, ERP and support systems.</p>
+    <ul>
+      <li>Monitored and managed Dual-write integrations between Dynamics 365 CRM and Finance &amp; Operations, keeping accounts, products, exchange rates and sales orders in sync.</li>
+      <li>Performed initial syncs, validated mapping setups and supported data alignment between business units and legal entities.</li>
+      <li>Troubleshot sync errors, guided users through data cleansing and coordinated with support teams on reported issues such as missing product numbers and unresolved accounts.</li>
+      <li>Configured the Sales Quotation Lifecycle, price push from SCM and automated totals sync between CRM and F&amp;O.</li>
+      <li>Managed Sales module work: opportunity tracking, Product Code Request management, quote creation and base sell price logic across currency conversions.</li>
+      <li>Supported users through the Opportunity-to-Quote-to-Order process, validating quote lines, pricing and discounting by currency.</li>
+      <li>Maintained backups of syncing tables and monitored data integrity so F&amp;O production stayed unaffected by CRM-side operations.</li>
+      <li>Kept stakeholders updated and planned after-hours deployments to minimise impact during the integration's stabilisation phase.</li>
+    </ul>
+  </div>
+
+  <div class="project">
+    <h3>CRM: Sales, Customer Service and Customer Insights – Journeys <span class="client">· Toly Management Ltd, Malta</span></h3>
+    <p class="context">Toly's Maltese factory, with over 300 employees, produces more than 300,000 compacts, lip-gloss packs and perfume caps a day. The project implemented Dynamics 365 to streamline Sales, Marketing and Customer Experience: CRM customisation, access control, marketing automation and form integrations. I was responsible for end-to-end configuration, defect resolution, role-based access and cross-functional coordination through go-live.</p>
+    <ul>
+      <li><strong>Requirements:</strong> worked with Marketing, Sales and CE users to identify and document CRM gaps, configuration and business process requirements.</li>
+      <li><strong>Sales and Marketing:</strong> implemented legal entity defaults, industry sub-segment fields, disqualification reasons and automatic lead distribution; embedded forms, fixed qualification and disqualification bugs, and configured marketing forms for leads and contacts.</li>
+      <li><strong>Customer Insights – Journeys:</strong> configured journeys delivering personalised marketing from unified customer profiles, and integrated data sources to build segments, track engagement and tailor outreach on behavioural and demographic insight.</li>
+      <li><strong>Defects and support:</strong> resolved critical defects including missing permissions, broken journeys, missing company fields and AI Builder access for business card scanning; fixed errors in sales pipeline logic, the onboarding workflow and quote generation.</li>
+      <li><strong>Security:</strong> set up security roles for marketing designers, sales and CE teams, and handled licences and permission escalations for Customer Voice and Power Apps Mobile.</li>
+      <li><strong>Enablement:</strong> delivered training and guides on journeys, lead creation, onboarding stages and embedding video in emails; wrote user documentation and kept UAT and production consistent.</li>
+      <li><strong>Coordination:</strong> bridged the technical team and Toly stakeholders through review meetings, testing feedback loops and deployment coordination.</li>
+    </ul>
+  </div>
+
+  <div class="project">
+    <h3>CRM Sales with Property365 <span class="client">· Expo City Dubai</span></h3>
+    <p class="context">Dynamics 365 Sales integrated with Property365, an industry IP solution for real estate, covering the full property lifecycle from lead to lease agreement, including Delegation of Authority approvals, document generation through Document Core Pack and automated workflows, to unify sales and leasing and improve the tenant experience.</p>
+    <ul>
+      <li>Configured and customised Dynamics 365 Sales to align lead-to-lease processes with real estate workflows.</li>
+      <li>Integrated and managed Property365 for property listing, unit availability, booking and lease agreements.</li>
+      <li>Implemented DOA-based approval workflows for lease documents and special pricing approvals.</li>
+      <li>Designed and automated document generation with Document Core Pack for lease agreements and reservation forms.</li>
+      <li>Defined roles and security for Sales Agents, Leasing Managers, Legal and Admin.</li>
+      <li>Ran end-user training and UAT, and resolved issues with business stakeholders.</li>
+      <li>Liaised with the third-party IP provider on deployment, enhancement delivery and issue tracking.</li>
+      <li>Supported go-live, including data validation, testing and post-deployment stabilisation.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="job">
+  <div class="job-head"><div class="job-title">CRM Consultant <span class="job-co">· Globtier Infotech Pvt Ltd</span></div><div class="dates">Oct 2022 – Nov 2023</div></div>
+
+  <div class="project">
+    <h3>CRM Sales and Service <span class="client">· India Post Payments Bank (IPPB)</span></h3>
+    <p class="context">IPPB uses India Post's network of over 155,000 post offices, the world's largest postal network, to bring banking to urban, rural and remote India.</p>
+    <ul>
+      <li>As banking domain consultant, tested Customer 360, the CF-61 account opening process from CRM to Finacle core banking, and lead management integrated across Finacle, mobile banking, Department of Posts, the Liferay website, Dak Pay and the merchant UPI app, plus the service management, loyalty rule engine (points and ratings) and marketing modules.</li>
+      <li>Designed and developed custom Dynamics 365 solutions with application development and client teams.</li>
+      <li>Led SIT and UAT teams through thorough module testing before delivery, and enabled testers to work with a real understanding of operations and product.</li>
+      <li>Handled API integrations that create Sales and Service tickets in CRM from other applications, including log analysis and first-line root cause analysis.</li>
+      <li>Owned the end-to-end lifecycle of multiple modules, delivering 4 modules from SIT to production.</li>
+      <li>Managed multiple stakeholders across development and channel integrations, and reported to the client and senior management on delivery and quality.</li>
+      <li>Prepared knowledge transfer and process training documentation for different teams.</li>
+      <li>Ran Agile/Scrum ceremonies (sprint planning, daily scrums, reviews and retrospectives) and coached team members and clients on agile practice.</li>
+    </ul>
+  </div>
+
+  <div class="project">
+    <h3>CARE1 — Petrochemical and Logistics <span class="client">· Indian Oil Corporation (IOCL)</span></h3>
+    <p class="context">Transition and transformation of the CARE applications (Customer Acquisition, Retention and Enrichment) at platform and application level, ensuring business continuity and flexibility for IOCL's growing petrochemical business.</p>
+    <ul>
+      <li>Created custom workflows and business rules in Dynamics CRM, and analysed requirements against Dynamics 365.</li>
+      <li>Implemented Customer Support CRM solutions on Dynamics 365.</li>
+      <li>Designed and developed custom solutions with the functional SPOC and client teams.</li>
+      <li>Monitored Dataverse backups against schedule and ran periodic consistency checks.</li>
+      <li>Supported change management and root cause analysis documentation.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="job">
+  <div class="job-head"><div class="job-title">MS Dynamics 365 Solution Consultant <span class="job-co">· Parallax Digital Pvt Ltd</span></div><div class="dates">Oct 2020 – Sep 2022</div></div>
+  <ul>
+    <li>Requirement analysis, technical solution design, and development and implementation of work products in Dynamics 365 CRM.</li>
+    <li>Assisted the development team with design, specifications, customisations, and data integration and migration.</li>
+    <li>Developed and enhanced application prototypes.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-head"><div class="job-title">SharePoint Developer <span class="job-co">· PYRT Holidays Pvt Ltd</span></div><div class="dates">Apr 2017 – Sep 2020</div></div>
+  <ul>
+    <li>Refactored and implemented SharePoint web parts and user controls.</li>
+    <li>Gathered requirements from the client and business analysts, and developed and supported modules across the application.</li>
+    <li>Designed the architecture and planned the migration of the SharePoint application from SharePoint 2013 to 2016.</li>
+    <li>Wrote technical design documents mapping requirements to implementation.</li>
+    <li>Scheduled triage with teams for prompt resolution of critical defects, tracked in Team Foundation Server.</li>
+  </ul>
+</div>
+
+<h2>Skills and tools</h2>
+<dl class="skills">
+  <div><dt>Dynamics 365 and Power Platform: </dt><dd>Customer Insights – Data, Customer Insights – Journeys, Sales, Customer Service, Field Service, Finance &amp; Operations (Dual-write), Customer Engagement, Power Platform and Power Automate, Copilot Studio.</dd></div>
+  <div><dt>Platforms and tooling: </dt><dd>Microsoft Azure (Data Lake Storage, Entra ID app registrations), Dataverse, SharePoint Server, Python, REST APIs, CI/CD pipelines, Atlassian Jira, ERP systems, Instructure Canvas LMS.</dd></div>
+  <div><dt>Practices: </dt><dd>Business analysis, solution design, estimation and work planning, Agile/Scrum, continuous integration and delivery, code and documentation review, product design.</dd></div>
+  <div><dt>AI-assisted delivery: </dt><dd>Generative AI fundamentals, prompt engineering, AI-assisted development with coding agents.</dd></div>
+</dl>
+
+<h2>Education</h2>
+<p><strong>Bachelor of Computer Applications (BCA)</strong>, First Division, 2018<br>
+CBSE Class 12: 68% aggregate · CBSE Class 10: 77% aggregate</p>
+
+</body>
+</html>
