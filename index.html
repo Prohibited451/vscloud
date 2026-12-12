@@ -982,7 +982,7 @@
           <div class="stat"><span class="stat-value" data-target="9" data-suffix="+">0</span><span class="stat-label">Years experience</span></div>
           <div class="stat"><span class="stat-value" id="statDelivered" data-target="9" data-suffix="">0</span><span class="stat-label">Projects delivered</span></div>
           <div class="stat"><span class="stat-value" data-target="6" data-suffix="">0</span><span class="stat-label">Client engagements</span></div>
-          <div class="stat"><span class="stat-value" data-target="4" data-suffix="">0</span><span class="stat-label">Certifications</span></div>
+          <div class="stat"><span class="stat-value" id="statCerts" data-target="7" data-suffix="">0</span><span class="stat-label">Certifications</span></div>
         </div>
       </div>
 
@@ -992,8 +992,29 @@
           <li class="cert-item">
             <div class="cert-icon">🎓</div>
             <div>
-              <div class="cert-title">MC: Dynamics 365 Customer Experience Analyst Associate</div>
+              <div class="cert-title">MC: Dynamics 365 Customer Experience Analyst Associate (MB-280)</div>
               <div class="cert-meta">Earned Jul 29, 2026 · ID DF78CD-DFEBU5</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-icon">🎓</div>
+            <div>
+              <div class="cert-title">MC: Intelligent Applications Builder Associate (AB-410)</div>
+              <div class="cert-meta">Earned Nov 2026 · ID F581F5A307C75B47</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-icon">🎓</div>
+            <div>
+              <div class="cert-title">MC: Azure AI Apps and Agents Developer Associate (AI-103)</div>
+              <div class="cert-meta">Earned Nov 2026 · ID CB1C8B413C133D74</div>
+            </div>
+          </li>
+          <li class="cert-item">
+            <div class="cert-icon">🎓</div>
+            <div>
+              <div class="cert-title">GitHub Copilot (GH-300)</div>
+              <div class="cert-meta">Earned Nov 2026 · ID FB6F440047BBC042</div>
             </div>
           </li>
           <li class="cert-item">
@@ -1034,7 +1055,7 @@
             <span class="career-dot"></span>
             <div>
               <div class="career-role">CRM Consultant · BizBrolly Solutions</div>
-              <div class="career-meta">Jul 2024 – Jun 2025</div>
+              <div class="career-meta">Jul 2024 – Jul 2025</div>
             </div>
           </li>
           <li class="career-item">
@@ -1370,6 +1391,16 @@
       ],
       outcome:"Certified, applied capability to design and ship Copilot-driven automation inside live D365 CE environments, extending traditional CRM configuration with conversational AI.",
       tags:['Copilot Studio','Power Platform','AI Automation','Certification']
+    },
+    {
+      id:'VS-015', column:'power', type:'Cert', status:'Active', months:'Cert', project:'internal',
+      title:'Microsoft AI Certifications — AB-410, AI-103 and GH-300',
+      description:[
+        "Three Microsoft certifications earned in November 2026: Intelligent Applications Builder Associate (AB-410), covering AI-powered Power Platform solutions — Dataverse models, model-driven and canvas apps, cloud flows, AI Hub prompts and agents; Azure AI Apps and Agents Developer Associate (AI-103), covering generative AI and agent solutions built on Microsoft Foundry; and GitHub Copilot (GH-300).",
+        "Together with MB-280 they extend a functional Dynamics 365 CE profile into the AI layer that now sits on top of it: the Power Platform side where CRM solutions are built, and the Azure side where agents and retrieval are hosted."
+      ],
+      outcome:"Certified across the Dynamics 365, Power Platform and Azure AI layers, with credential IDs F581F5A307C75B47 (AB-410), CB1C8B413C133D74 (AI-103) and FB6F440047BBC042 (GH-300).",
+      tags:['AB-410','AI-103','GH-300','Microsoft Foundry','Power Platform','Certification']
     },
     {
       id:'VS-012', column:'power', type:'Story', status:'Done', months:1, project:'expo-city',
@@ -1997,6 +2028,12 @@
     if(!el) return;
     var done = CARDS.filter(function(c){ return c.status === 'Done'; }).length;
     el.setAttribute('data-target', String(done));
+  })();
+
+  (function syncCertStat(){
+    var el = document.getElementById('statCerts');
+    if(!el) return;
+    el.setAttribute('data-target', String(document.querySelectorAll('.cert-list .cert-item').length));
   })();
 
   function initStatsObserver(){
