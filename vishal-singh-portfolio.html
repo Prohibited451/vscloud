@@ -2477,9 +2477,27 @@
     window.addEventListener('resize', place);
     window.addEventListener('scroll', place, true);
 
-    try{ if(!localStorage.getItem(KEY)) trigger.classList.add('is-new'); }catch(e){}
+    /* First visit: true only when storage works and holds no mark, so a browser
+       that blocks storage is never shown the tour on every visit. */
+    function isFirstVisit(){
+      try{ return !localStorage.getItem(KEY); }catch(e){ return false; }
+    }
+    if(isFirstVisit()) trigger.classList.add('is-new');
 
-    return { start:start, end:end };
+    /* Opens the tour once for a first-time visitor, after the page has painted.
+       Any click, tap, scroll or key press before then means they are already
+       reading, so the tour stays closed (the button keeps its "new" dot).
+       Automated browsers (link previews, audits) are skipped. */
+    function autoStart(delay){
+      if(!isFirstVisit() || navigator.webdriver) return;
+      var events = ['pointerdown','keydown','wheel','touchstart'];
+      var timer = setTimeout(function(){ stop(); start(); }, delay);
+      function cancel(){ clearTimeout(timer); stop(); }
+      function stop(){ events.forEach(function(t){ window.removeEventListener(t, cancel, true); }); }
+      events.forEach(function(t){ window.addEventListener(t, cancel, { capture:true, passive:true }); });
+    }
+
+    return { start:start, end:end, autoStart:autoStart };
   })();
 
   /* ---------- Init ---------- */
@@ -2497,6 +2515,8 @@
     openModal(initialHash);
   } else if(/(^|[?&])tour(=|&|$)/.test(location.search.slice(1))){
     tour.start();
+  } else {
+    tour.autoStart(1200);
   }
 
 })();
